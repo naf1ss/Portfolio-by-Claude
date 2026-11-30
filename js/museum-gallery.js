@@ -218,6 +218,7 @@
      * paper), under its own lamp, in that lamp's pool, with its label beside it. The slot is the frame's.
      */
     function hangPicture(exhibit, { x, width, height: tall }) {
+      if (exhibit.bare) return hangBare(exhibit, { x, width, height: tall });
       const border = exhibit.framing.moulding * inch;
       const inner = exhibit.framing.inner * inch;
       const face = back + FRAME.proud;
@@ -248,7 +249,21 @@
       // The lamp's light in the boards under the work (.room__glint).
       sheetOf(new THREE.MeshBasicMaterial(glowing(LAMP.glow, 0.14)), [width * 1.5, 3.4], [x, floor + 0.018, back + 1.1], within);
 
-      setWords({ kicker: exhibit.kicker, title: exhibit.title, facts: exhibit.facts }, LABEL, { left: x + width / 2 + LABEL.beside });
+      if (exhibit.labelled !== false) setWords({ kicker: exhibit.kicker, title: exhibit.title, facts: exhibit.facts }, LABEL, { left: x + width / 2 + LABEL.beside });
+    }
+
+    /**
+     * A picture with a transparent ground, set straight on the wall like wall art: no frame, no lamp, no pool of
+     * light and no shadow, so only the picture itself shows.
+     */
+    function hangBare(exhibit, { x, width, height: tall }) {
+      const picture = sheetOf(painted({ transparent: true, depthWrite: false, opacity: 0 }), [width, tall], [x, hangY, back + LAYER.type], standing);
+      picture.renderOrder = 1;
+      loadPicture(exhibit.src, (image) => {
+        picture.material.map = image;
+        picture.material.opacity = 1;
+        picture.material.needsUpdate = true;
+      });
     }
 
     // ---------- the words on the wall ----------
@@ -443,7 +458,8 @@
     };
     // The wall text stands at the start of the row and each work has its label on its right. The whole
     // group, text to last label, is centred on the room, so the frames alone stand a little off its middle.
-    const labelled = LABEL.beside + LABEL.columns * LABEL.rem; // a label and its gap from the frame
+    // A label and its gap from the frame, or nothing when the room hangs its pictures without labels.
+    const labelled = exhibits.some((exhibit) => exhibit.labelled !== false) ? LABEL.beside + LABEL.columns * LABEL.rem : 0;
     const introduced = wallText ? WALL_TEXT.beside + WALL_TEXT.columns * WALL_TEXT.rem : 0;
     const hung = M.hang(exhibits.map(framed));
     const ends = hung.length ? [hung[0].x - hung[0].width / 2 - introduced, hung[hung.length - 1].x + hung[hung.length - 1].width / 2 + labelled] : [0, 0];

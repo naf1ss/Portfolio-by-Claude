@@ -35,9 +35,10 @@ window.SITE_CONFIG = {
       signSuffix: 'gallery', // follows the wordmark on the building: "nuances gallery"
       curtainDefault: 'red', // the curtains' colour: 'red' or 'navy'
       // The pictures on the exhibition's wall, left to right. They hang at true size relative to one another.
-      // The room is an introduction to the artist, so it holds one photograph of him at work; the paintings
-      // are in the selected work that follows.
-      exhibitIds: ['pw-presentation'],
+      // The room is an introduction to the artist, so it holds his portrait, the one on the artist statement
+      // page; the paintings are in the selected work that follows.
+      exhibitIds: ['about-portrait'],
+      labels: false, // hang the pictures without a label beside each
       // The wall text at the start of the row. Its heading and the lines under it are written here; left
       // out, they are worked out from the pictures hung ("Three paintings", "2025–2026"). After changing
       // anything in `museum`, run `npm run stills`: the walk's still pictures (for computers that cannot
@@ -45,8 +46,8 @@ window.SITE_CONFIG = {
       wallText: {
         kicker: 'Introduction',
         title: 'Nafis',
-        facts: ['Multidisciplinary artist', 'Gettysburg College, BA Mathematics and Art Studio, 2027'],
-        body: 'I paint, make prints and ceramics, take photographs and build interactive work, and I study mathematics beside art. Most of it starts with an ordinary place held in view a little longer: a room, a horizon, a dinner. The rest of the work is in the catalogue ahead.',
+        facts: ['Multidisciplinary artist'],
+        body: "I'm from Bangladesh and study mathematics and art at Gettysburg College. I've never been comfortable with the familiar simply because it is familiar, so I keep asking more of what I make. I find beauty in ordinary things, and work in paint, photography, prints, ceramics and interactive media.",
       },
       // The catalogue's cover, which the walk ends on.
       cover: { title: 'Nafis — Selected Works', note: 'Exhibition catalogue' },

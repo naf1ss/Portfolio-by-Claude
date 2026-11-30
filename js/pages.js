@@ -71,14 +71,17 @@
     const hung = (settings.exhibitIds || []).map((id) => byId.get(id)).filter(Boolean);
     const exhibits = hung.map((work) => {
       const { picture, framing } = R.framedInches(work);
+      // A work with a `bare` picture (a file with a transparent ground) hangs straight on the wall, unframed.
       return {
-        src: U.imageUrl(work, 1200),
+        src: work.bare || U.imageUrl(work, 1200),
+        bare: Boolean(work.bare),
         kicker: categories.get(work.category) || 'Work',
         title: work.title || work.medium || 'Untitled',
         facts: [work.medium, U.formatDimensions(work.dimensions), work.year],
+        labelled: settings.labels !== false,
         widthIn: picture.w,
         heightIn: picture.h,
-        framing: { ...framing, paper: R.frameKind(work) === 'paper' },
+        framing: work.bare ? { moulding: 0, inner: 0, paper: false } : { ...framing, paper: R.frameKind(work) === 'paper' },
       };
     });
 
