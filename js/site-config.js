@@ -47,7 +47,7 @@ window.SITE_CONFIG = {
         kicker: 'Introduction',
         title: 'Nafis',
         facts: ['Multidisciplinary artist'],
-        body: "I'm from Bangladesh and study mathematics and art at Gettysburg College. I've never been comfortable with the familiar simply because it is familiar, so I keep asking more of what I make. I find beauty in ordinary things, and work in paint, photography, prints, ceramics and interactive media.",
+        body: "I'm from Bangladesh and study mathematics and art at Gettysburg College. My work starts with something ordinary: a room, a landscape, a dinner with friends. I look until I find the frame for it, then paint it or photograph it. Prints, ceramics and interactive projects come from the same habit of looking.",
       },
       // The catalogue's cover, which the walk ends on.
       cover: { title: 'Nafis — Selected Works', note: 'Exhibition catalogue' },
