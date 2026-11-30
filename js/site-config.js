@@ -35,14 +35,18 @@ window.SITE_CONFIG = {
       signSuffix: 'gallery', // follows the wordmark on the building: "nuances gallery"
       curtainDefault: 'red', // the curtains' colour: 'red' or 'navy'
       // The pictures on the exhibition's wall, left to right. They hang at true size relative to one another.
-      exhibitIds: ['A045', 'A041', 'A017'],
-      // The wall text at the start of the row, introducing the exhibition. Its heading and dates are worked
-      // out from the pictures hung ("Three paintings", "2025–2026"); these are the small line above the
-      // heading and the paragraph below it. After changing anything in `museum`, run `npm run stills`: the
-      // walk's still pictures (for computers that cannot draw it) show these works and words.
+      // The room is an introduction to the artist, so it holds one photograph of him at work; the paintings
+      // are in the selected work that follows.
+      exhibitIds: ['pw-presentation'],
+      // The wall text at the start of the row. Its heading and the lines under it are written here; left
+      // out, they are worked out from the pictures hung ("Three paintings", "2025–2026"). After changing
+      // anything in `museum`, run `npm run stills`: the walk's still pictures (for computers that cannot
+      // draw it) show these works and words.
       wallText: {
         kicker: 'Introduction',
-        body: 'These three paintings open the exhibition. Two are intimist: a winter dinner with people who are like family to me, and the view from a hotel bed in London. Between them hangs Aggressive Happiness. The rest of the work is in the catalogue ahead.',
+        title: 'Nafis',
+        facts: ['Multidisciplinary artist', 'Gettysburg College, BA Mathematics and Art Studio, 2027'],
+        body: 'I paint, make prints and ceramics, take photographs and build interactive work, and I study mathematics beside art. Most of it starts with an ordinary place held in view a little longer: a room, a horizon, a dinner. The rest of the work is in the catalogue ahead.',
       },
       // The catalogue's cover, which the walk ends on.
       cover: { title: 'Nafis — Selected Works', note: 'Exhibition catalogue' },

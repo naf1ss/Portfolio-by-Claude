@@ -82,7 +82,8 @@
       };
     });
 
-    // The wall text counts what hangs and dates it, so it stays true whichever works are chosen.
+    // Unless the settings write the heading and lines themselves, the wall text counts what hangs and dates it,
+    // so it stays true whichever works are chosen.
     const COUNTS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
     const allPaintings = hung.every((work) => work.category === 'painting');
     const noun = `${allPaintings ? 'painting' : 'work'}${hung.length === 1 ? '' : 's'}`;
@@ -94,8 +95,8 @@
       exhibits,
       wallText: {
         kicker: text.kicker || '',
-        title: `${COUNTS[hung.length] || hung.length} ${noun}`,
-        facts: years.length ? [first === last ? first : `${first}–${last}`] : [],
+        title: text.title || `${COUNTS[hung.length] || hung.length} ${noun}`,
+        facts: text.facts || (years.length ? [first === last ? first : `${first}–${last}`] : []),
         body: text.body || '',
       },
       cover: { title: 'Selected Works', note: '', ...settings.cover },
