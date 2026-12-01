@@ -53,8 +53,9 @@ window.SITE_CONFIG = {
       cover: { title: 'Nafis — Selected Works', note: 'Exhibition catalogue' },
       posterWorkId: null, // a work to hang as the exhibition banner by the doors; none for now
     },
+    // The paintings shown as a grid at the top of "Selected work", in this order. Each links to the gallery.
+    paintingIds: ['A046', 'A042', 'A044', 'A045', 'A017', 'A005', 'A029', 'A011', 'A030', 'A041', 'A013', 'A043'],
     features: [
-      { id: 'A041', reveal: 'paint' },
       // A series can be shown as a small grid of its frames (`grid`), leaving the rest for its own page.
       {
         id: 'negligible-img-9408',

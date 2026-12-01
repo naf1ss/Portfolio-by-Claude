@@ -8125,6 +8125,49 @@ body {
   filter: grayscale(0);
 }
 
+/* The chosen paintings, in rows that are all one height: each item's width follows its shape (--ar, width over height). */
+.painting-grid {
+  --row-height: 7.5rem;
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+@media (min-width: 40rem) {
+  .painting-grid {
+    --row-height: 16rem;
+  }
+}
+
+.painting-grid__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.4rem, 3vw, 2.6rem) clamp(0.8rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painting-grid__item {
+  flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row-height));
+  min-width: 0;
+}
+
+/* Takes the spare room of the last row, so its paintings keep the size of the rows above. */
+.painting-grid__list::after {
+  content: '';
+  flex: 1000000 1 0;
+}
+
+.painting-grid__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.6s var(--ease-out);
+}
+
+.painting-grid .tile:hover .painting-grid__image {
+  transform: scale(1.03);
+}
+
 /* A series as a small grid of its frames, three across, as its own page lays them out. */
 .feature__grid {
   display: grid;

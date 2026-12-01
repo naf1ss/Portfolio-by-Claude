@@ -400,6 +400,17 @@ test('NOTE_TOPICS starts with the friendliest default', () => {
   assert.equal(ContactUtils.NOTE_TOPICS[0], 'Just saying hello');
 });
 
+test('catalogue: the paintings in the home page grid exist, are visible paintings, and are listed once', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'js', 'site-config.js'), 'utf8');
+  const ids = [...(/paintingIds:\s*\[([^\]]*)\]/.exec(source) || [, ''])[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
+  assert.ok(ids.length > 0, 'paintingIds not found');
+  ids.forEach((id) => {
+    const record = WORKS.find((entry) => entry.id === id);
+    assert.ok(record && !record.hidden && record.category === 'painting', `paintingIds: ${id} is not a visible painting`);
+  });
+  assert.equal(new Set(ids).size, ids.length, 'paintingIds lists a work twice');
+});
+
 test('catalogue: every selected work on the home page exists, once', () => {
   const source = fs.readFileSync(path.join(ROOT, 'js', 'site-config.js'), 'utf8');
   const ids = [...(/selectedIds:\s*\[([^\]]*)\]/.exec(source) || [, ''])[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);

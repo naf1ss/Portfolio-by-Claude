@@ -131,6 +131,7 @@
       {
         U,
         museum: museumSettings(home.museum || {}, byId, U),
+        paintings: (home.paintingIds || []).map((id) => byId.get(id)).filter(Boolean),
         featureWorks: (home.features || [])
           .map(({ id, reveal, grid }) => ({
             work: byId.get(id),

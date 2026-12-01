@@ -1,7 +1,7 @@
 /**
  * The home page's opening and its featured works.
  *
- *   HomeReveal.mount({ opening, features, projects }, { museum, featureWorks, trailWorks, homeProjects, hrefFor, U })
+ *   HomeReveal.mount({ opening, features, projects }, { museum, paintings, featureWorks, trailWorks, homeProjects, hrefFor, U })
  *   (hrefFor(work) gives a selected work's link: { href, text })
  *
  * The opening: "nuances" stands on the page as solid 3D letters. The word turns to face the cursor, the letters
@@ -595,6 +595,42 @@
     return article;
   }
 
+  /**
+   * The chosen paintings as the gallery's grid shows them: each with its title and details beneath, laid in
+   * rows that are all one height, so a tall painting takes less width than a wide one. Each leads to the gallery.
+   */
+  function paintingGrid(works, { U, hrefFor }) {
+    const section = document.createElement('div');
+    section.className = 'painting-grid';
+    const list = document.createElement('ul');
+    list.className = 'painting-grid__list';
+    works.forEach((work) => {
+      const { title, meta } = U.captionParts(work);
+      const item = document.createElement('li');
+      item.className = 'painting-grid__item';
+      item.style.setProperty('--ar', (work.w / work.h).toFixed(4));
+      item.innerHTML = `
+        <a class="tile">
+          <span class="tile__frame"><img class="painting-grid__image" alt="" loading="lazy" decoding="async"></span>
+          <span class="tile__caption"><span class="tile__title"></span><span class="tile__meta"></span></span>
+        </a>`;
+      const picture = item.querySelector('img');
+      picture.alt = plain(U.altText(work));
+      picture.srcset = U.buildSrcset(work);
+      picture.src = U.fallbackUrl(work);
+      picture.sizes = '(min-width: 60rem) 28vw, 48vw';
+      picture.width = work.w;
+      picture.height = work.h;
+      item.querySelector('a').href = hrefFor(work).href;
+      item.querySelector('.tile__title').textContent = plain(title);
+      item.querySelector('.tile__meta').textContent = meta;
+      list.append(item);
+    });
+    section.append(list);
+    window.Motion.reveal(list.children);
+    return section;
+  }
+
   /** Bands of the page's colour lying over a painting; each sweeps off sideways in turn, like a brush uncovering it. */
   function brushstrokes() {
     const strokes = document.createElement('div');
@@ -693,11 +729,13 @@
     items.forEach((item) => observer.observe(item));
   }
 
-  function mount({ opening, features, projects }, { museum, featureWorks, trailWorks, homeProjects = [], hrefFor, U }) {
+  function mount({ opening, features, projects }, { museum, paintings = [], featureWorks, trailWorks, homeProjects = [], hrefFor, U }) {
     if (opening) mountOpening(opening, { trailWorks, museum, U });
-    if (features && featureWorks.length) {
+    if (features && (paintings.length || featureWorks.length)) {
       const list = features.querySelector('[data-features]');
-      featureWorks.forEach((feature, index) => list.append(featureArticle(feature, index, { U, hrefFor })));
+      if (paintings.length) list.append(paintingGrid(paintings, { U, hrefFor }));
+      // The features alternate sides; the painting grid counts as the one before the first.
+      featureWorks.forEach((feature, index) => list.append(featureArticle(feature, index + (paintings.length ? 1 : 0), { U, hrefFor })));
     }
     if (projects && homeProjects.length) {
       const template = projects.querySelector('[data-project-template]');
