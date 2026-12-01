@@ -61,7 +61,7 @@
     note: 'One line of waves, in print and in clay.',
     workIds: ['A027', 'ceramics-22'],
   },
-  { id: 'horizon', title: 'Horizon', medium: 'Monotype', sideways: true, note: 'Six monotypes of a single horizon, followed from golden light through dusk and night to clear day.', hangTogether: true, workIds: ['A019', 'A020', 'A021', 'A022', 'A023', 'A024', 'A016'] },
+  { id: 'horizon', title: 'Horizon', medium: 'Monotype', sideways: true, note: 'I wanted to see how much a place could change through light alone. I kept the same low horizon and distant shoreline across six prints, from golden hour through night and back into daylight. I painted each image on a smooth plexiglass plate and pulled it once.', hangTogether: true, workIds: ['A019', 'A020', 'A021', 'A022', 'A023', 'A024', 'A016'] },
   // ---------- Photography: each series has its own room, hung according to its idea ----------
   {
     id: 'negligible',
@@ -69,7 +69,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'vast',
-    note: 'Most of every frame is sky. What sits inside it is small enough to miss: an aeroplane, a lamp post, birds on a wire, a plastic bag carried across an English sky, and sometimes nothing but cloud. I let the subject shrink until it is almost gone, because that is its true size. Against the sky, and everything beyond it, a single thing is negligible. So are we.',
+    note: 'I left most of each frame open so that finding a plane, a bird, or a drifting bag takes a second look. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'architecture',
@@ -77,7 +77,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'grid',
-    note: 'A building is made of repetition: a window, then the same window again; a rib of steel, then the next; a stair turning on itself. That rhythm is what I photograph. Looking up, a facade becomes a pattern; looking down a stairwell, a spiral. The cities change, but what I am looking for does not.',
+    note: 'I photographed buildings from angles where repeated windows, steel ribs, or stairs begin to form patterns of their own. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'through-the-window',
