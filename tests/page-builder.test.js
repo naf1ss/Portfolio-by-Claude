@@ -29,9 +29,9 @@ const parts = {
 };
 const page = (front, body = '  <main></main>') => `---\n${front}\n---\n${body}\n`;
 
-test('renderNav marks a featured entry with a decorative orbiting dot, and leaves the others alone', () => {
+test('renderNav marks a featured entry with a decorative pen underline and tag, and leaves the others alone', () => {
   const html = renderNav([{ label: 'Work', href: 'work', featured: true }, { label: 'About', href: 'about' }], 'about');
-  assert.match(html, /<a class="nav-featured" href="work">Work<span class="nav-featured__orbit" aria-hidden="true"><i><\/i><\/span><\/a>/);
+  assert.match(html, /<a class="nav-featured" href="work">Work<svg class="nav-featured__scribble"[^>]*aria-hidden="true">.*<span class="nav-featured__note" aria-hidden="true">interactive<\/span><\/a>/);
   assert.match(html, /<a href="about" aria-current="page">About<\/a>/);
 });
 

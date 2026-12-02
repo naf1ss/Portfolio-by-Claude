@@ -8595,61 +8595,91 @@ body[data-gallery-view='wall'] .site-header {
   }
 }
 
-/* The featured menu entry (Interdisciplinary projects): a small dot circles its name, like a planet.
-   The two animations are the same easing on left and top, a quarter turn apart, which traces an ellipse. */
-.nav-featured__orbit {
+/* The featured menu entry (Interdisciplinary projects): lit in the accent colour, underlined by a loop drawn
+   in pen that keeps redrawing itself, with a handwritten "interactive" signed beneath, as on a gallery label.
+   One 11s cycle: draw (0-14%), hold, fade; the note arrives just after the pen lifts. */
+.nav-featured {
+  --pen: var(--accent);
+  color: var(--pen);
+  opacity: 1 !important;
+}
+
+.nav-featured__scribble {
   position: absolute;
-  inset: 0.12rem 0.3rem;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.1rem;
+  width: calc(100% - 1.1rem);
+  height: 0.55rem;
+  overflow: visible;
   pointer-events: none;
 }
 
-.nav-featured__orbit i {
+.nav-featured__scribble path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pen-draw 11s var(--ease-out) 1.2s infinite;
+}
+
+.nav-featured__note {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: calc(var(--sun-x, 1) * 2px) 2px 2px var(--light-shadow, transparent);
-  animation:
-    orbit-across 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
-    orbit-down 5.5s cubic-bezier(0.37, 0, 0.63, 1) -2.75s infinite alternate;
+  top: calc(100% - 0.55rem);
+  right: 0.4rem;
+  font-family: var(--font-script);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--pen);
+  rotate: -4deg;
+  pointer-events: none;
+  opacity: 0;
+  animation: pen-note 11s var(--ease-out) 1.2s infinite;
 }
 
-@keyframes orbit-across {
-  from { left: 0; }
-  to { left: 100%; }
+@keyframes pen-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  14%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-@keyframes orbit-down {
-  from { top: 0; }
-  to { top: 100%; }
+@keyframes pen-note {
+  0%, 12% { opacity: 0; translate: 0 -2px; }
+  22%, 80% { opacity: 1; translate: 0 0; }
+  92%, 100% { opacity: 0; translate: 0 0; }
 }
 
-/* On a phone the menu lets the name wrap, so the dot rests beside it instead. */
+/* The menu card on a phone has no room under the name: the loop rests as a plain underline, the note beside it. */
 @media (max-width: 40rem) {
-  .nav-featured__orbit {
-    position: static;
-    display: inline-block;
-    margin-left: 0.55rem;
-    vertical-align: middle;
+  .nav-featured__scribble path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 
-  .nav-featured__orbit i {
+  .nav-featured__note {
     position: static;
-    display: block;
-    margin: 0;
+    display: inline-block;
+    margin-left: 0.6rem;
+    rotate: -3deg;
+    opacity: 1;
     animation: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-featured__orbit i {
-    top: 0;
-    left: 100%;
+  .nav-featured__scribble path {
     animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .nav-featured__note {
+    animation: none;
+    opacity: 1;
   }
 }
 
