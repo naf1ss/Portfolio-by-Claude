@@ -85,7 +85,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'window',
-    note: 'A window is a frame someone else has already made. I look through it: from a screened porch, a ruined arch, an oval opening in a white wall, an aeroplane seat. What lies outside is only ever the part the window allows.',
+    note: 'A window is a frame someone else has already made. I look through it: from a screened porch, a ruined arch, an oval opening in a white wall, an aeroplane seat. What lies outside is only ever the part the window allows. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'stage-light',
@@ -93,7 +93,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'stage',
-    note: 'Dancers on a dark stage, each held in a single pool of coloured light. The stage is black; the light decides who appears.',
+    note: 'Dancers on a dark stage, each held in a single pool of coloured light. The stage is black; the light decides who appears. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'the-light-hits',
@@ -101,7 +101,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'light',
-    note: 'Each photograph holds the moment light lands on something: a tissue box on a windowsill, a laptop on a library table, a polished floor, the face of a building at sunset. The things themselves are ordinary. What they share is the moment the light reached them.',
+    note: 'Each photograph holds the moment light lands on something: a tissue box on a windowsill, a laptop on a library table, a polished floor, the face of a building at sunset. The things themselves are ordinary. What they share is the moment the light reached them. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'straight-from-ghost-stories',
@@ -109,7 +109,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'fog',
-    note: 'These photographs share one colour: the cold, low grade of an old ghost film. Fog around a streetlamp, a house lit on an empty night, bare trees under a pale sky, a clock tower lost in cloud. Looking at them, I am taken straight into a ghost story.',
+    note: 'These photographs share one colour: the cold, low grade of an old ghost film. Fog around a streetlamp, a house lit on an empty night, bare trees under a pale sky, a clock tower lost in cloud. Looking at them, I am taken straight into a ghost story. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'asymmetrical',
@@ -118,7 +118,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'axis',
-    note: 'The title is ironic. Nearly every photograph here is symmetrical: a tunnel, a staircase, a nave, a window, each built around a centre line. I named the series for the opposite of what it shows, on purpose.',
+    note: 'The title is ironic. Nearly every photograph here is symmetrical: a tunnel, a staircase, a nave, a window, each built around a centre line. I named the series for the opposite of what it shows, on purpose. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'portraits',
@@ -126,6 +126,6 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'light',
-    note: 'A face is the first thing we recognise and the last thing we look at closely. A portrait gives time to do both. I wait for the moment someone stops arranging themselves for the camera, and keep what remains: an expression they did not plan to show.',
+    note: 'A face is the first thing we recognise and the last thing we look at closely. A portrait gives time to do both. I wait for the moment someone stops arranging themselves for the camera, and keep what remains: an expression they did not plan to show. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
 ]);
