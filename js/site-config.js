@@ -11,7 +11,9 @@ window.SITE_CONFIG = {
   // The gallery's order within a medium, best first: listed works lead in this order, the rest follow
   // (newest first). Horizon's prints hang together on the wall wherever the first of them falls.
   galleryOrder: {
-    painting: ['A046'], // the latest painting leads; the rest follow, newest first
+    // The paintings lead in this order (the room scenes, Quarry Pond, the landscape, then the abstracts); the rest
+    // follow, newest first.
+    painting: ['A047', 'A045', 'A017', 'A042', 'A044', 'A046', 'A011', 'A030', 'A041'],
     print: ['A019', 'A020', 'A021', 'A022', 'A023', 'A024', 'A027', 'A025', 'A026'],
     design: [
       'flyer-mindfulness', 'flyer-hsa-trip', 'flyer-meet-daniel-collins', 'flyer-ash-wednesday', 'flyer-chicken-fingers',
@@ -54,7 +56,7 @@ window.SITE_CONFIG = {
       posterWorkId: null, // a work to hang as the exhibition banner by the doors; none for now
     },
     // The paintings shown as a grid at the top of "Selected work", in this order. Each links to the gallery.
-    paintingIds: ['A046', 'A042', 'A044', 'A045', 'A017', 'A005', 'A029', 'A011', 'A030', 'A041', 'A013', 'A043'],
+    paintingIds: ['A047', 'A045', 'A017', 'A042', 'A044', 'A046', 'A011', 'A030', 'A041', 'A005', 'A029', 'A013', 'A043'],
     features: [
       // A series can be shown as a small grid of its frames (`grid`), leaving the rest for its own page.
       {

@@ -104,6 +104,8 @@
     notes: 'What I remember most about that winter dinner is sitting on the rug, folding letters with people who feel like family. It was a small part of the evening. Painting it let me spend a little longer there.' },
   { id: 'A046', title: 'Cloudy Countryside', year: 2026, medium: 'Oil on plywood', dimensions: '47.75x17.75 inches', category: 'painting', base: 'artwork/a046-cloudy-countryside', ws: [600, 1200, 1800], w: 1800, h: 890,
     notes: 'I imagined standing above an English valley, looking down at a river winding toward a village. I wanted the view to feel overwhelming and the light to feel calm. I worked out the scale in the underpainting and saved the brightest marks on the water and in the clouds for last.' },
+  { id: 'A047', title: 'Wordsworth’s Cottage', year: 2026, medium: 'Oil on canvas panel', dimensions: '20x16 inches', category: 'painting', base: 'artwork/a047-wordsworths-cottage', ws: [600, 1200, 1800], w: 1800, h: 1435,
+    notes: 'I painted this room after visiting Dove Cottage, William Wordsworth’s former home in Grasmere, during my semester abroad. I’d read a lot of his poetry before going. Standing there, I found myself wondering what an ordinary evening in that room would have felt like. I let the candle and the lantern pick out the rumpled bedding and the books by the hearth.' },
 
   // Graphic design: flyers, best first in site-config.js (galleryOrder.design).
   { id: 'flyer-mindfulness', title: 'Spring Mindfulness Retreat', year: 2026, medium: 'Flyer for the Center for Religious and Spiritual Life', dimensions: null, category: 'design', base: 'design/flyer-mindfulness', ws: [600, 1200, 1800], w: 1800, h: 2250 },
