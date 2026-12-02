@@ -69,7 +69,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'vast',
-    note: 'I left most of each frame open so that finding a plane, a bird, or a drifting bag takes a second look. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
+    note: 'Most of every frame is sky. What sits inside it is small enough to miss: an aeroplane, a lamp post, birds on a wire, a plastic bag carried across an English sky, and sometimes nothing but cloud. I let the subject shrink until it is almost gone, because that is its true size. Against the sky, and everything beyond it, a single thing is negligible. So are we. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'architecture',
@@ -77,7 +77,7 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'grid',
-    note: 'I photographed buildings from angles where repeated windows, steel ribs, or stairs begin to form patterns of their own. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
+    note: 'A building is made of repetition: a window, then the same window again; a rib of steel, then the next; a stair turning on itself. That rhythm is what I photograph. Looking up, a facade becomes a pattern; looking down a stairwell, a spiral. The cities change, but what I am looking for does not. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
     id: 'through-the-window',
