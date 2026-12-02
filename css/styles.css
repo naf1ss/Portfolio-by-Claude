@@ -8604,8 +8604,15 @@ body[data-gallery-view='wall'] .site-header {
   gap: 0.6rem;
   padding: 0.3rem 0.85rem 0.3rem 0.3rem;
   border-radius: 999px;
-  color: var(--paper);
-  background: var(--ink);
+  /* Ink on light; on dark a soft smoked glass rather than a bright white slab. */
+  --pill-bg: light-dark(#000, rgb(255 255 255 / 0.1));
+  --pill-fg: light-dark(#fff, rgb(255 255 255 / 0.92));
+  --pill-edge: light-dark(transparent, rgb(255 255 255 / 0.16));
+  color: var(--pill-fg);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-edge);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   opacity: 1;
   text-shadow: none;
   box-shadow:
@@ -8617,7 +8624,9 @@ body[data-gallery-view='wall'] .site-header {
 
 .site-nav > ul > li > a.nav-featured:is(:hover, :focus-visible),
 .site-nav__group:hover > a.nav-featured {
+  color: #fff;
   background: var(--accent);
+  border-color: transparent;
 }
 
 /* The taller pill sits on the same centre line as the plain names. */
