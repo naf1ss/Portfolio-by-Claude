@@ -8595,6 +8595,64 @@ body[data-gallery-view='wall'] .site-header {
   }
 }
 
+/* The featured menu entry (Interdisciplinary projects): a small dot circles its name, like a planet.
+   The two animations are the same easing on left and top, a quarter turn apart, which traces an ellipse. */
+.nav-featured__orbit {
+  position: absolute;
+  inset: 0.12rem 0.3rem;
+  pointer-events: none;
+}
+
+.nav-featured__orbit i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: calc(var(--sun-x, 1) * 2px) 2px 2px var(--light-shadow, transparent);
+  animation:
+    orbit-across 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+    orbit-down 5.5s cubic-bezier(0.37, 0, 0.63, 1) -2.75s infinite alternate;
+}
+
+@keyframes orbit-across {
+  from { left: 0; }
+  to { left: 100%; }
+}
+
+@keyframes orbit-down {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+/* On a phone the menu lets the name wrap, so the dot rests beside it instead. */
+@media (max-width: 40rem) {
+  .nav-featured__orbit {
+    position: static;
+    display: inline-block;
+    margin-left: 0.55rem;
+    vertical-align: middle;
+  }
+
+  .nav-featured__orbit i {
+    position: static;
+    display: block;
+    margin: 0;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-featured__orbit i {
+    top: 0;
+    left: 100%;
+    animation: none;
+  }
+}
+
 /* ---------- Radial menu (js/header-radial.js) ----------
    Scrolled past the header, a round "n." waits in the corner and fans the pages out beside it in a bow. */
 .radial {

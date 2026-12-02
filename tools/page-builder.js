@@ -87,9 +87,12 @@ function resolveNav(nav, { series = [], projects = [] } = {}) {
 
 function renderNav(nav, currentHref) {
   return nav
-    .map(({ label, href, children, menuLabel }) => {
+    .map(({ label, href, children, menuLabel, featured }) => {
       const current = href === currentHref ? ' aria-current="page"' : '';
-      const link = `<a href="${href}"${current}>${label}</a>`;
+      // A featured entry (`"featured": true` in site.json) carries a small dot that circles its name.
+      const link = featured
+        ? `<a class="nav-featured" href="${href}"${current}>${label}<span class="nav-featured__orbit" aria-hidden="true"><i></i></span></a>`
+        : `<a href="${href}"${current}>${label}</a>`;
       if (!children || children.length === 0) return `        <li>${link}</li>`;
       const items = children.map((child) => `            <li><a href="${child.href}">${child.label}</a></li>`).join('\n');
       return [
