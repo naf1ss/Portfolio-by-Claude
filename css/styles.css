@@ -8595,91 +8595,158 @@ body[data-gallery-view='wall'] .site-header {
   }
 }
 
-/* The featured menu entry (Interdisciplinary projects): lit in the accent colour, underlined by a loop drawn
-   in pen that keeps redrawing itself, with a handwritten "interactive" signed beneath, as on a gallery label.
-   One 11s cycle: draw (0-14%), hold, fade; the note arrives just after the pen lifts. */
+/* The featured menu entry (Interdisciplinary projects). Two treatments, switched on <html data-feature>:
+   "light"  a patch of window light, panes and all, falls on the name with dust turning in it;
+   "gold"   the name is set in the display italic with a catalogue number, and a glint of light crosses it. */
 .nav-featured {
-  --pen: var(--accent);
-  color: var(--pen);
+  isolation: isolate;
   opacity: 1 !important;
 }
 
-.nav-featured__scribble {
-  position: absolute;
-  left: 0.55rem;
-  right: 0.55rem;
-  bottom: 0.1rem;
-  width: calc(100% - 1.1rem);
-  height: 0.55rem;
-  overflow: visible;
-  pointer-events: none;
+.nav-featured__light,
+.nav-featured__count {
+  display: none;
 }
 
-.nav-featured__scribble path {
-  fill: none;
-  stroke: var(--pen);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: pen-draw 11s var(--ease-out) 1.2s infinite;
-}
-
-.nav-featured__note {
-  position: absolute;
-  top: calc(100% - 0.55rem);
-  right: 0.4rem;
-  font-family: var(--font-script);
-  font-size: 0.82rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+/* ---- gold: italic display type, a page count, a glint ---- */
+html[data-feature~='gold'] .nav-featured {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
   text-transform: none;
+}
+
+html[data-feature~='gold'] .nav-featured__count {
+  display: inline;
+  position: relative;
+  top: -0.15em;
+  margin-left: 0.2em;
+  font-family: var(--font-text);
+  font-style: normal;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  vertical-align: baseline;
+}
+
+/* The glint is a copy of the name, clear except for a bright band that crosses it every nine seconds. */
+html[data-feature~='gold'] .nav-featured::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
   white-space: nowrap;
-  color: var(--pen);
-  rotate: -4deg;
+  pointer-events: none;
+  color: transparent;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 226 150) 50%, transparent 58%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: glint 9s ease-in-out 2s infinite;
+}
+
+@keyframes glint {
+  0% { background-position: 130% 0; }
+  22%, 100% { background-position: -30% 0; }
+}
+
+/* ---- light: a skewed, four-pane patch of window light with dust ---- */
+html[data-feature~='light'] .nav-featured__light {
+  display: block;
+  position: absolute;
+  inset: -0.35rem -0.55rem -0.75rem;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
-  animation: pen-note 11s var(--ease-out) 1.2s infinite;
+  animation: light-in 2.2s var(--ease-out) 0.8s forwards;
 }
 
-@keyframes pen-draw {
-  0% { stroke-dashoffset: 1; opacity: 1; }
-  14%, 80% { stroke-dashoffset: 0; opacity: 1; }
-  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+html[data-feature~='light'] .nav-featured__light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: skewX(-14deg);
+  /* Light fades away from the window side; the mullions are faint seams, and the edge is softened. */
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--paper) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / 100% 100% no-repeat,
+    linear-gradient(0deg, transparent calc(50% - 1px), var(--paper) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) 0 0 / 100% 100% no-repeat,
+    linear-gradient(115deg, var(--window-light), transparent 92%);
+  filter: blur(1.2px);
+  animation: light-drift 16s ease-in-out infinite alternate;
 }
 
-@keyframes pen-note {
-  0%, 12% { opacity: 0; translate: 0 -2px; }
-  22%, 80% { opacity: 1; translate: 0 0; }
-  92%, 100% { opacity: 0; translate: 0 0; }
+html[data-feature~='light'] .nav-featured__light i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--dust-mote);
+  opacity: 0;
+  animation: mote 8s ease-in-out infinite;
 }
 
-/* The menu card on a phone has no room under the name: the loop rests as a plain underline, the note beside it. */
+html[data-feature~='light'] .nav-featured__light i:nth-child(1) { left: 8%;  top: 62%; animation-delay: 0s; }
+html[data-feature~='light'] .nav-featured__light i:nth-child(2) { left: 22%; top: 30%; animation-delay: -1.6s; animation-duration: 10s; }
+html[data-feature~='light'] .nav-featured__light i:nth-child(3) { left: 37%; top: 72%; animation-delay: -3.1s; }
+html[data-feature~='light'] .nav-featured__light i:nth-child(4) { left: 52%; top: 24%; animation-delay: -4.7s; animation-duration: 11s; }
+html[data-feature~='light'] .nav-featured__light i:nth-child(5) { left: 66%; top: 66%; animation-delay: -2.2s; }
+html[data-feature~='light'] .nav-featured__light i:nth-child(6) { left: 79%; top: 34%; animation-delay: -5.9s; animation-duration: 9s; }
+html[data-feature~='light'] .nav-featured__light i:nth-child(7) { left: 91%; top: 58%; animation-delay: -6.8s; }
+
+.nav-featured {
+  --window-light: light-dark(rgb(255 200 100 / 0.34), rgb(255 232 180 / 0.2));
+  --dust-mote: light-dark(rgb(255 255 255 / 0.95), rgb(255 240 210 / 0.8));
+}
+
+@keyframes light-in {
+  from { opacity: 0; translate: -10px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* The patch creeps across, as sunlight does. */
+@keyframes light-drift {
+  from { translate: -7px 0; }
+  to { translate: 7px 0; }
+}
+
+@keyframes mote {
+  0%, 100% { opacity: 0; translate: 0 6px; }
+  30%, 70% { opacity: 1; }
+  50% { translate: 3px -8px; }
+}
+
+/* On a phone the menu card has no room for a patch of light; the italic and its number stay. */
 @media (max-width: 40rem) {
-  .nav-featured__scribble path {
-    animation: none;
-    stroke-dashoffset: 0;
+  html[data-feature~='light'] .nav-featured__light {
+    display: none;
   }
 
-  .nav-featured__note {
-    position: static;
-    display: inline-block;
-    margin-left: 0.6rem;
-    rotate: -3deg;
-    opacity: 1;
-    animation: none;
+  html[data-feature~='gold'] .nav-featured::after {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-featured__scribble path {
-    animation: none;
-    stroke-dashoffset: 0;
+  .nav-featured__light,
+  .nav-featured__light::before,
+  .nav-featured__light i,
+  .nav-featured::after {
+    animation: none !important;
   }
 
-  .nav-featured__note {
-    animation: none;
+  html[data-feature~='light'] .nav-featured__light {
     opacity: 1;
+  }
+
+  html[data-feature~='light'] .nav-featured__light i {
+    opacity: 0;
   }
 }
 

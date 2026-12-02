@@ -29,9 +29,10 @@ const parts = {
 };
 const page = (front, body = '  <main></main>') => `---\n${front}\n---\n${body}\n`;
 
-test('renderNav marks a featured entry with a decorative pen underline and tag, and leaves the others alone', () => {
-  const html = renderNav([{ label: 'Work', href: 'work', featured: true }, { label: 'About', href: 'about' }], 'about');
-  assert.match(html, /<a class="nav-featured" href="work">Work<svg class="nav-featured__scribble"[^>]*aria-hidden="true">.*<span class="nav-featured__note" aria-hidden="true">interactive<\/span><\/a>/);
+test('renderNav marks a featured entry with decorative light and its page count, and leaves the others alone', () => {
+  const children = [{ label: 'One', href: 'one' }, { label: 'Two', href: 'two' }];
+  const html = renderNav([{ label: 'Work', href: 'work', featured: true, children }, { label: 'About', href: 'about' }], 'about');
+  assert.match(html, /<a class="nav-featured" href="work" data-label="Work">Work<span class="nav-featured__light" aria-hidden="true">(<i><\/i>)+<\/span><sup class="nav-featured__count" aria-hidden="true">2<\/sup><\/a>/);
   assert.match(html, /<a href="about" aria-current="page">About<\/a>/);
 });
 

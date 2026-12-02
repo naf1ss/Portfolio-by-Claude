@@ -85,20 +85,20 @@ function resolveNav(nav, { series = [], projects = [] } = {}) {
   });
 }
 
-// Decorative pen underline and handwritten tag for the featured entry (styled in css/styles.css).
-// pathLength="1" lets the stylesheet draw the stroke with a plain 0-1 dash offset at any link width.
-const FEATURED_PEN =
-  '<svg class="nav-featured__scribble" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">' +
-  '<path pathLength="1" d="M1 6.5C18 8.5 42 8 66 5.5S96 2.5 97 4.5 90 8 84 5.5"/></svg>' +
-  '<span class="nav-featured__note" aria-hidden="true">interactive</span>';
+// Decorative pieces of the featured menu entry (styled in css/styles.css): a patch of window light with dust
+// motes in it, and the number of pages in its menu, set like a catalogue footnote.
+const DUST_MOTES = '<i></i>'.repeat(7);
+const featuredExtras = (count) =>
+  `<span class="nav-featured__light" aria-hidden="true">${DUST_MOTES}</span>` +
+  (count ? `<sup class="nav-featured__count" aria-hidden="true">${count}</sup>` : '');
 
 function renderNav(nav, currentHref) {
   return nav
     .map(({ label, href, children, menuLabel, featured }) => {
       const current = href === currentHref ? ' aria-current="page"' : '';
-      // A featured entry (`"featured": true` in site.json) is underlined by an animated pen stroke and tagged "interactive".
+      // A featured entry (`"featured": true` in site.json) gets a patch of window light and a page count.
       const link = featured
-        ? `<a class="nav-featured" href="${href}"${current}>${label}${FEATURED_PEN}</a>`
+        ? `<a class="nav-featured" href="${href}" data-label="${label}"${current}>${label}${featuredExtras((children || []).length)}</a>`
         : `<a href="${href}"${current}>${label}</a>`;
       if (!children || children.length === 0) return `        <li>${link}</li>`;
       const items = children.map((child) => `            <li><a href="${child.href}">${child.label}</a></li>`).join('\n');
