@@ -29,6 +29,12 @@ const parts = {
 };
 const page = (front, body = '  <main></main>') => `---\n${front}\n---\n${body}\n`;
 
+test('renderNav marks a featured entry with a decorative orbiting dot, and leaves the others alone', () => {
+  const html = renderNav([{ label: 'Work', href: 'work', featured: true }, { label: 'About', href: 'about' }], 'about');
+  assert.match(html, /<a class="nav-featured" href="work">Work<span class="nav-featured__orbit" aria-hidden="true"><i><\/i><\/span><\/a>/);
+  assert.match(html, /<a href="about" aria-current="page">About<\/a>/);
+});
+
 test('parsePage reads front matter and keeps values containing colons', () => {
   const { meta, slots } = parsePage(page('title: Work: all\ndescription: d'));
   assert.deepEqual(meta, { title: 'Work: all', description: 'd' });
