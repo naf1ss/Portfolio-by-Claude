@@ -7948,8 +7948,36 @@ body {
 
 .opening__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1rem 1.4rem;
+}
+
+/* The secondary route beside the main button: plain spaced capitals, underlined, with an arrow that steps on. */
+.opening__link {
+  font: 600 0.74rem/1 var(--font-text);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.opening__link span {
+  display: inline-block;
+  margin-left: 0.35rem;
+  transition: translate 0.3s var(--ease-out);
+}
+
+.opening__link:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.opening__link:is(:hover, :focus-visible) span {
+  translate: 3px 0;
 }
 
 .opening__cue {
