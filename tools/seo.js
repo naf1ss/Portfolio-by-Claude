@@ -101,6 +101,31 @@ function workJsonLd(site, { name, description, file, image }) {
   };
 }
 
+/** The film's YouTube id, read from the page's player so the video is named in one place only. */
+function filmVideoId(source) {
+  const match = /data-provider="youtube"\s+data-id="([\w-]{11})"/.exec(source);
+  return match ? match[1] : null;
+}
+
+/** VideoObject for the film page; omitted until the player has a video to describe. */
+function filmJsonLd(site, source) {
+  const id = filmVideoId(source);
+  if (!id) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: 'Are You From Around Here? A Gettysburg short documentary',
+    description: 'A short documentary about belonging in Gettysburg, a town built around its visitors, told through one long interview and aerial footage of the town.',
+    thumbnailUrl: [`${site.url}images/film/poster-1400.jpg`, `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`],
+    uploadDate: '2026-12-05',
+    duration: 'PT4M52S',
+    inLanguage: 'en',
+    embedUrl: `https://www.youtube.com/embed/${id}`,
+    url: `${site.url}film`,
+    author: { '@type': 'Person', '@id': `${site.url}#artist`, name: ARTIST.name, url: site.url },
+  };
+}
+
 /**
  * A project's own page: projects.html's scripts, the case study's heading and summary already in place
  * (project-page.js redraws the case study around them), and the project index left empty and hidden.
@@ -246,4 +271,4 @@ function llms(site, { projects, series }) {
   ].join('\n');
 }
 
-module.exports = { ARTIST, snippet, pageTitle, projectPageSource, seriesPageSource, homeJsonLd, workJsonLd, projectWorkIds, pageImages, sitemap, robots, llms };
+module.exports = { ARTIST, snippet, pageTitle, projectPageSource, seriesPageSource, homeJsonLd, workJsonLd, filmJsonLd, projectWorkIds, pageImages, sitemap, robots, llms };

@@ -103,7 +103,8 @@ function build() {
       const name = path.basename(file, '.html');
       const source = fs.readFileSync(path.join(SRC, 'pages', file), 'utf8');
       sources[name] = source;
-      const extras = name === 'index' ? { jsonLd: seo.homeJsonLd(parts.site, sameAs) } : {};
+      const jsonLd = { index: () => seo.homeJsonLd(parts.site, sameAs), film: () => seo.filmJsonLd(parts.site, source) }[name]?.();
+      const extras = jsonLd ? { jsonLd } : {};
       return { file: `${name}.html`, html: stampHtml(renderPage(name, source, parts, extras)) };
     });
 

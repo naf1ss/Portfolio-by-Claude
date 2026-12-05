@@ -48,3 +48,14 @@ test('film page: the home page and the gallery lead to it, and its card picture 
   assert.equal(work.link, 'film');
   assert.ok(fs.existsSync(path.join(ROOT, 'images', 'og', 'film.jpg')));
 });
+
+test('film page carries VideoObject structured data for its YouTube video', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'film.html'), 'utf8');
+  const id = /data-provider="youtube"\s+data-id="([\w-]{11})"/.exec(html)?.[1];
+  assert.ok(id, 'film player has a YouTube id');
+  const block = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1];
+  const data = JSON.parse(block);
+  assert.equal(data['@type'], 'VideoObject');
+  assert.equal(data.embedUrl, `https://www.youtube.com/embed/${id}`);
+  assert.equal(data.duration, 'PT4M52S');
+});
