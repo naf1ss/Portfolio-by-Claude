@@ -19,7 +19,6 @@
     },
     {"label": "Series", "href": "series", "menuLabel": "Series", "childrenFrom": "series"},
     {"label": "Interdisciplinary projects", "page": "Projects", "href": "projects", "menuLabel": "Interdisciplinary projects", "childrenFrom": "projects", "featured": true},
-    {"label": "Film", "href": "film"},
     {"label": "Artist statement", "href": "artist-statement"},
     {"label": "Resume", "href": "resume"},
     {"label": "Contact", "href": "contact"}

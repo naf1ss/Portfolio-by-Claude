@@ -93,6 +93,7 @@ window.SITE_CONFIG = {
     { category: 'digital', best: 'A014' },
     { category: 'design', best: 'flyer-mindfulness' },
     { category: 'drawing', best: 'A007' },
+    { category: 'film', best: 'film-around-here' },
     { category: 'photography' },
   ],
 

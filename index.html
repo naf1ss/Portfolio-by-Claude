@@ -27,7 +27,7 @@
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/kaushan-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=ec96b419">
+  <link rel="stylesheet" href="css/styles.css?v=7dfc2bf6">
   <script src="js/theme-utils.js?v=32f5e1e1"></script>
   <script src="js/theme.js?v=1b99e41c"></script>
   <script src="js/site-menu.js?v=fea090eb"></script>
@@ -37,16 +37,16 @@
   <script src="js/header-dot.js?v=4472dd67" defer></script>
   <script src="js/header-dust.js?v=75047239" defer></script>
   <script src="js/scroll-scenes.js?v=c191ed42" defer></script>
-  <script src="js/works-utils.js?v=e8361948" defer></script>
-  <script src="js/works-data.js?v=594712db" defer></script>
+  <script src="js/works-utils.js?v=a799893e" defer></script>
+  <script src="js/works-data.js?v=fd9b3b09" defer></script>
   <script src="js/works-photography.js?v=38325b99" defer></script>
   <script src="js/photo-brightness.js?v=f5447711" defer></script>
   <script src="js/series-data.js?v=d6b81e88" defer></script>
   <script src="js/projects-data.js?v=05eafad3" defer></script>
   <script src="js/demo-video.js?v=f83654e8" defer></script>
   <script src="js/painted-text.js?v=652abef6" defer></script>
-  <script src="js/site-config.js?v=5dde96d1" defer></script>
-  <script src="js/gallery.js?v=b84744e5" defer></script>
+  <script src="js/site-config.js?v=0d9d5643" defer></script>
+  <script src="js/gallery.js?v=0a97144a" defer></script>
   <script src="js/museum-utils.js?v=bcdd2cfe" defer></script>
   <script src="js/museum-textures.js?v=f2af4e57" defer></script>
   <script src="js/museum-outside.js?v=048dd7e1" defer></script>
@@ -57,7 +57,7 @@
   <script src="js/gallery-room-utils.js?v=2e33c951" defer></script>
   <script src="js/contact-utils.js?v=dc761443" defer></script>
   <script src="js/hints.js?v=9e5ddd6b" defer></script>
-  <script src="js/pages.js?v=d114e66b" defer></script>
+  <script src="js/pages.js?v=1240e0c4" defer></script>
   <script src="js/interactions.js?v=ed4ef9ac" defer></script>
   <script src="js/magnifier-utils.js?v=05722da6" defer></script>
   <script src="js/magnifier.js?v=31717d78" defer></script>
@@ -108,7 +108,6 @@
             <li><a href="project-national-team-selection">Can Club Statistics Predict National Team Selection?</a></li>
           </ul>
         </li>
-        <li><a href="film">Film</a></li>
         <li><a href="artist-statement">Artist statement</a></li>
         <li><a href="resume">Resume</a></li>
         <li><a href="contact">Contact</a></li>
@@ -176,6 +175,30 @@
       </template>
     </section>
 
+    <section class="film-feature" aria-labelledby="film-feature-heading">
+      <div class="wrap film-feature__inner">
+        <h2 class="eyebrow film-feature__heading" id="film-feature-heading">Film</h2>
+        <a class="film-feature__media" href="film" aria-label="Watch Are You From Around Here?, a short documentary, 4 minutes 52 seconds">
+          <img src="images/film/poster-1400.jpg"
+               srcset="images/film/poster-700.jpg 700w, images/film/poster-1400.jpg 1400w"
+               sizes="(min-width: 56rem) 52vw, 100vw"
+               width="1400" height="788" loading="lazy" decoding="async"
+               alt="Gettysburg's town square seen from directly above: a roundabout, brick pavements and parked cars.">
+          <span class="film-feature__play" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>
+            <span>Watch</span>
+            <span class="film-feature__time">4:52</span>
+          </span>
+        </a>
+        <div class="film-feature__text">
+          <p class="film-feature__kicker">Short documentary &middot; 2026</p>
+          <h3 class="film-feature__title">Are you from around here?</h3>
+          <p class="film-feature__summary">One long interview and aerial footage of Gettysburg, on what it means to belong in a town built around its visitors.</p>
+          <a class="button button--solid" href="film">Watch the film</a>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap section" aria-labelledby="mediums-heading">
       <div class="section__head" data-reveal-on-load>
         <h2 class="eyebrow" id="mediums-heading">Browse by medium</h2>
@@ -194,7 +217,6 @@
           <li><a href="gallery">Gallery</a></li>
           <li><a href="series">Series</a></li>
           <li><a href="projects">Interdisciplinary projects</a></li>
-          <li><a href="film">Film</a></li>
           <li><a href="artist-statement">Artist statement</a></li>
           <li><a href="resume">Resume</a></li>
           <li><a href="contact">Contact</a></li>

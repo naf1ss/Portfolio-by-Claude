@@ -733,12 +733,6 @@ html:not(.has-menu) .theme-toggle--slot {
   .site-nav > ul {
     flex-wrap: wrap;
   }
-
-  /* With seven pages the row stays on one line down to about 840px. */
-  .site-nav > ul > li > a:not(.nav-featured) {
-    padding-inline: 0.4rem;
-    letter-spacing: 0.1em;
-  }
 }
 
 .site-nav > ul > li > a {
@@ -9116,6 +9110,166 @@ body[data-gallery-view='wall'] .site-header {
   }
 
   .film__stage:hover .film__poster {
+    scale: 1;
+  }
+}
+
+/* ---------- Film on the home page and in the gallery ---------- */
+/* After the projects, in the same dark band: the poster leads, with a way straight into the film. */
+.film-feature {
+  padding-block: 0 clamp(4rem, 9vw, 7rem);
+  background: #111215;
+  color: #f1ece1;
+}
+
+.film-feature__inner {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  padding-top: clamp(3.5rem, 8vw, 6rem);
+  border-top: 1px solid rgb(241 236 225 / 0.14);
+}
+
+.film-feature .eyebrow {
+  margin: 0;
+  color: #b5bccb;
+}
+
+.film-feature__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.25rem;
+  background: #1b1c20;
+}
+
+.film-feature__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease-out);
+}
+
+.film-feature__media:is(:hover, :focus-visible) img {
+  scale: 1.03;
+}
+
+.film-feature__play {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 1.1rem 0.4rem 0.4rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font: 600 0.72rem/1 var(--font-text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.3s var(--ease);
+}
+
+.film-feature__media:is(:hover, :focus-visible) .film-feature__play {
+  background: var(--accent);
+}
+
+.film-feature__play svg {
+  box-sizing: content-box;
+  width: 0.9rem;
+  height: 0.9rem;
+  padding: 0.55rem 0.55rem 0.55rem 0.7rem;
+  border-radius: 50%;
+  fill: #000;
+  background: #fff;
+}
+
+.film-feature__time {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.film-feature__text {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  justify-items: start;
+}
+
+.film-feature__kicker {
+  margin: 0;
+  font: 600 0.74rem/1 var(--font-text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b5bccb;
+}
+
+.film-feature__title {
+  margin: 0;
+  font-size: var(--step-3);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.film-feature__summary {
+  max-width: 30rem;
+  margin: 0;
+  font-family: var(--font-prose);
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+  line-height: 1.4;
+}
+
+@media (min-width: 56rem) {
+  .film-feature__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+
+  .film-feature__heading {
+    grid-column: 1 / -1;
+  }
+}
+
+/* In the gallery the film is one tile, shown large like the flyers, with a "Watch" badge on its corner. */
+.gallery[data-medium='film'] {
+  --row-height: clamp(14rem, 32vw, 26rem);
+}
+
+.tile--film .tile__frame {
+  position: relative;
+}
+
+.tile__play {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 600 0.68rem/1 var(--font-text);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.3s var(--ease);
+}
+
+.tile--film:is(:hover, :focus-visible) .tile__play {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-feature__media img {
+    transition: none;
+  }
+
+  .film-feature__media:hover img {
     scale: 1;
   }
 }

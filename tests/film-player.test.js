@@ -38,8 +38,13 @@ test('film page: every picture it shows exists, and each carries a description',
   (html.match(/<img\b[^>]*>/g) || []).forEach((tag) => assert.match(tag, /\balt="[^"]{12,}"/, tag));
 });
 
-test('film page: the menu links to it, and its card picture exists', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.match(html, /<li><a href="film">Film<\/a><\/li>/);
+test('film page: the home page and the gallery lead to it, and its card picture exists', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(home, /<a class="film-feature__media" href="film"/);
+  const nav = home.slice(home.indexOf('<nav'), home.indexOf('</nav>'));
+  assert.doesNotMatch(nav, /href="film"/, 'one film does not earn a place in the menu');
+  const work = require('../js/works-data.js').find((entry) => entry.id === 'film-around-here');
+  assert.equal(work.category, 'film');
+  assert.equal(work.link, 'film');
   assert.ok(fs.existsSync(path.join(ROOT, 'images', 'og', 'film.jpg')));
 });

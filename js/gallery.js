@@ -67,12 +67,18 @@
     const item = element('li', 'gallery__item');
     item.style.setProperty('--ar', U.aspectRatio(work));
 
-    const link = element('a', 'tile');
-    link.href = hrefFor(work);
-    link.dataset.workId = work.id;
+    // A work with a `link` (the film) opens its own page rather than the viewer, so it carries no work id.
+    const link = element('a', work.link ? 'tile tile--film' : 'tile');
+    link.href = work.link || hrefFor(work);
+    if (!work.link) link.dataset.workId = work.id;
     link.setAttribute('aria-label', U.accessibleName(work, position));
 
     link.append(...createTileChildren(work, eager));
+    if (work.link) {
+      const play = element('span', 'tile__play', 'Watch');
+      play.setAttribute('aria-hidden', 'true');
+      link.querySelector('.tile__frame').append(play);
+    }
     item.append(link);
     return item;
   }

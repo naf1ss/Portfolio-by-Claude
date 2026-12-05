@@ -28,6 +28,7 @@
     { id: 'design', label: 'Graphic design' },
     { id: 'photography', label: 'Photography' },
     { id: 'ceramics', label: 'Ceramics' },
+    { id: 'film', label: 'Film' },
     { id: 'wall-magazine', label: 'Wall magazine', onHome: false },
   ]);
 

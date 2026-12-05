@@ -243,8 +243,8 @@
     // and closing it returns to the whole medium.
     let viewerWorks = [];
     const useViewerWorks = (works) => {
-      viewerWorks = works;
-      lightbox.setWorks(works);
+      viewerWorks = works.filter((work) => !work.link); // the film opens its own page, not the viewer
+      lightbox.setWorks(viewerWorks);
     };
     list.addEventListener(
       'click',
