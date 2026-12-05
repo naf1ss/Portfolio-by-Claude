@@ -31,6 +31,14 @@
         href: `https://www.instagram.com/${encodeURIComponent(handle)}/`,
       });
     }
+    if (details.youtube) {
+      const handle = details.youtube.replace(/^@/, '');
+      entries.push({
+        label: 'YouTube',
+        text: `@${handle}`,
+        href: `https://www.youtube.com/@${encodeURIComponent(handle)}`,
+      });
+    }
     if (details.linkedin) {
       const href = withProtocol(details.linkedin);
       entries.push({

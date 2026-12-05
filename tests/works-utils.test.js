@@ -163,11 +163,13 @@ test('contactEntries builds links only for the details that are filled in', () =
   const entries = ContactUtils.contactEntries({
     email: 'a@b.co',
     instagram: '@handle',
+    youtube: '@Channel',
     linkedin: 'www.linkedin.com/in/someone/',
   });
   assert.deepEqual(entries, [
     { label: 'Email', text: 'a@b.co', href: 'mailto:a@b.co' },
     { label: 'Instagram', text: '@handle', href: 'https://www.instagram.com/handle/' },
+    { label: 'YouTube', text: '@Channel', href: 'https://www.youtube.com/@Channel' },
     { label: 'LinkedIn', text: 'linkedin.com/in/someone', href: 'https://www.linkedin.com/in/someone/' },
   ]);
 });

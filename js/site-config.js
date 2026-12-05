@@ -107,6 +107,7 @@ window.SITE_CONFIG = {
   contact: {
     email: 'nafisulhasansamimd@gmail.com',
     instagram: 'nuancesbynafis', // handle without the @
+    youtube: 'NuancesbyN', // channel handle without the @
     linkedin: 'https://www.linkedin.com/in/nafisulhasansami',
   },
 
