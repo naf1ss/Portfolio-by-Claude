@@ -52,6 +52,7 @@ const PAGES = [
   { url: 'series-architecture', tap: ['.exhibit__link'] },
   { url: 'projects' },
   { url: 'project-planet-walk' },
+  { url: 'film' },
   { url: 'artist-statement' },
   { url: 'resume' },
   { url: 'contact' },

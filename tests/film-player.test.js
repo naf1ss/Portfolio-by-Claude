@@ -1,0 +1,45 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { embedUrl } = require('../js/film-player.js');
+
+const ROOT = path.join(__dirname, '..');
+
+test('film player: YouTube plays from the no-cookie host, only for a real 11-character id', () => {
+  assert.equal(embedUrl('youtube', 'dQw4w9WgXcQ'), 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0&playsinline=1');
+  assert.equal(embedUrl('youtube', ''), null);
+  assert.equal(embedUrl('youtube', 'short'), null);
+  assert.equal(embedUrl('youtube', 'dQw4w9WgXcQ"><script>'), null);
+});
+
+test('film player: Vimeo needs a numeric id, and an unlisted film its private hash', () => {
+  assert.equal(embedUrl('vimeo', '123456789'), 'https://player.vimeo.com/video/123456789?autoplay=1&dnt=1');
+  assert.equal(embedUrl('vimeo', '123456789', 'a1b2c3d4e5'), 'https://player.vimeo.com/video/123456789?autoplay=1&dnt=1&h=a1b2c3d4e5');
+  assert.equal(embedUrl('vimeo', 'abc'), null);
+  assert.equal(embedUrl('vimeo', '123456789', 'not hex!'), null);
+});
+
+test('film player: an unknown host or a missing id gives no player', () => {
+  assert.equal(embedUrl('example', '123'), null);
+  assert.equal(embedUrl('youtube', undefined), null);
+});
+
+test('film page: every picture it shows exists, and each carries a description', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'film.html'), 'utf8');
+  const html = page.slice(page.indexOf('<main'), page.indexOf('</main>')); // the menu's own thumbnails are decorative
+  const sources = [...html.matchAll(/(?:src|srcset)="([^"]+)"/g)]
+    .flatMap(([, value]) => value.split(',').map((part) => part.trim().split(/\s+/)[0]))
+    .filter((file) => file.startsWith('images/'));
+  assert.ok(sources.length >= 8, 'the poster and three stills, each in two sizes');
+  sources.forEach((file) => assert.ok(fs.existsSync(path.join(ROOT, file)), `${file} is missing`));
+  (html.match(/<img\b[^>]*>/g) || []).forEach((tag) => assert.match(tag, /\balt="[^"]{12,}"/, tag));
+});
+
+test('film page: the menu links to it, and its card picture exists', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.match(html, /<li><a href="film">Film<\/a><\/li>/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'images', 'og', 'film.jpg')));
+});

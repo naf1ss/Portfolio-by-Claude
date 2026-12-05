@@ -230,6 +230,7 @@ function llms(site, { projects, series }) {
     link('Gallery', 'gallery', 'All works by medium, on a gallery wall or as a grid.'),
     link('Series', 'series', 'Bodies of work built around one idea.'),
     link('Interdisciplinary projects', 'projects', 'Case studies, from the question to the result.'),
+    link('Film', 'film', 'Are You From Around Here?, a short documentary about belonging in Gettysburg.'),
     link('Artist statement', 'artist-statement'),
     link('Resume', 'resume'),
     link('Contact', 'contact'),

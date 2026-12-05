@@ -19,6 +19,7 @@
     },
     {"label": "Series", "href": "series", "menuLabel": "Series", "childrenFrom": "series"},
     {"label": "Interdisciplinary projects", "page": "Projects", "href": "projects", "menuLabel": "Interdisciplinary projects", "childrenFrom": "projects", "featured": true},
+    {"label": "Film", "href": "film"},
     {"label": "Artist statement", "href": "artist-statement"},
     {"label": "Resume", "href": "resume"},
     {"label": "Contact", "href": "contact"}
@@ -42,6 +43,7 @@
     {"file": "series-stories"},
     {"file": "projects-data"},
     {"file": "demo-video"},
+    {"file": "film-player"},
     {"file": "project-page", "requires": ["works-utils", "demo-video"]},
     {"file": "painted-text", "requires": ["works-utils", "works-photography", "photo-brightness"]},
     {"file": "site-config"},
