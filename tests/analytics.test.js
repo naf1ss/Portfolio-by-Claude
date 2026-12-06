@@ -6,7 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const pages = fs.readdirSync(ROOT).filter((file) => file.endsWith('.html'));
+// Old links (about, work) only redirect, so the page they lead to does the counting.
+const pages = fs.readdirSync(ROOT).filter((file) => file.endsWith('.html') && !/http-equiv="refresh"/.test(fs.readFileSync(path.join(ROOT, file), 'utf8')));
 
 test('every page loads the Umami counter, limited to the live domain', () => {
   assert.ok(pages.length > 0);
