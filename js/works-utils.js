@@ -232,7 +232,7 @@
   /** Alt text for the large view, where the image is the content. */
   function altText(work) {
     if (!work.title) return work.medium || 'Artwork';
-    const detail = [work.medium, work.year].filter(Boolean).join(', ');
+    const detail = [work.medium, work.year, work.view].filter(Boolean).join(', ');
     return detail ? `${work.title}, ${detail}` : work.title;
   }
 

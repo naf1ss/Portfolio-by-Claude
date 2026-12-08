@@ -7,6 +7,9 @@
  *   set, setTitle   optional: works sharing a `set` id show as one tile in the grid that turns through them, titled
  *                   `setTitle` (when their pictures have the same shape; otherwise side by side, one tile each);
  *                   the viewer then steps through them together (WorksUtils.groupSets)
+ *   together  optional, on every work of a set: the viewer shows the whole set side by side (stacked on phones) as one
+ *             step, instead of one work at a time
+ *   view      optional: which view of the object this picture is ("top view"); added to the picture's alt text
  *   setNote   optional, on one work of a set: the set then hangs together on the gallery wall as a pair (or group)
  *             under `setTitle`, with this note beside it in place of each work's own
  *   base      image path without size suffix, relative to /images
@@ -131,7 +134,8 @@
   { id: 'ceramics-39', title: 'Cross-Wired', year: 2026, medium: 'Plate, bowl and mug; wheel-thrown and glazed', dimensions: null, category: 'ceramics', base: 'ceramics/ceramics-39', ws: [600, 1200, 1800], w: 1800, h: 1200 },
   { id: 'ceramics-41', title: 'Cross-Wired', year: 2026, medium: 'Plate, bowl and mug; wheel-thrown and glazed', dimensions: null, category: 'ceramics', base: 'ceramics/ceramics-41', ws: [600, 1200, 1800], w: 1800, h: 1430 },
   { id: 'ceramics-44', title: 'Fire Bowl', year: 2026, medium: "Glazed ceramic; glaze: Malcolm's shino", dimensions: null, category: 'ceramics', base: 'ceramics/ceramics-44', ws: [600, 1200, 1800], w: 1800, h: 2618 },
-  { id: 'ceramics-59', title: 'Heart bowl', year: 2026, medium: 'Glazed ceramic; glazes: raspberry, two coats, and GEB white', dimensions: null, category: 'ceramics', base: 'ceramics/ceramics-59', ws: [600, 1200, 1400], w: 1400, h: 900 },
+  { id: 'ceramics-59', title: 'Heart bowl', year: 2026, medium: 'Glazed ceramic; glazes: raspberry, two coats, and GEB white', dimensions: null, category: 'ceramics', set: 'heart-bowl', setTitle: 'Heart bowl', together: true, view: 'top view', base: 'ceramics/ceramics-59', ws: [600, 1200, 1800], w: 1800, h: 1200, rev: 2 },
+  { id: 'ceramics-62', title: 'Heart bowl', year: 2026, medium: 'Glazed ceramic; glazes: raspberry, two coats, and GEB white', dimensions: null, category: 'ceramics', set: 'heart-bowl', setTitle: 'Heart bowl', together: true, view: 'bottom view', base: 'ceramics/ceramics-62', ws: [600, 1200, 1800], w: 1800, h: 1200 },
   { id: 'ceramics-33', title: 'Cross-Wired: Plate', year: 2026, medium: 'Glazed ceramic; glazes: black slip, chun and GEB white', dimensions: null, category: 'ceramics', hidden: true, base: 'ceramics/ceramics-33', ws: [600, 1200, 1800], w: 1800, h: 1769 },
   { id: 'ceramics-34', title: 'Cross-Wired: Bowl', year: 2026, medium: 'Glazed ceramic; glazes: Mamo lavender and Korean celadon', dimensions: null, category: 'ceramics', hidden: true, base: 'ceramics/ceramics-34', ws: [600, 1200, 1800], w: 1800, h: 2132 },
   { id: 'ceramics-32', title: 'Cross-Wired: Mug', year: 2026, medium: 'Glazed ceramic; glazes: Korean celadon and raspberry, two coats', dimensions: null, category: 'ceramics', hidden: true, base: 'ceramics/ceramics-32', ws: [600, 1200, 1800], w: 1800, h: 2193 },

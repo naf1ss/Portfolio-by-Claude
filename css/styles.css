@@ -5847,6 +5847,37 @@ body[data-gallery-view='wall'] .medium-capsule {
   opacity: 1;
 }
 
+/* A set shown together (works-data.js `together`): both pictures side by side, each as large as half the stage
+   allows; stacked on phones, where side by side would make them tiny. */
+.viewer__image--second {
+  display: none;
+}
+
+.viewer__stage.is-together {
+  grid-template: minmax(0, 1fr) / auto auto;
+  justify-content: center;
+  column-gap: clamp(0.5rem, 1.2vw, 1rem);
+}
+
+.viewer__stage.is-together .viewer__image {
+  width: min(calc(50cqw - clamp(0.5rem, 1.2vw, 1rem) / 2), calc(100cqh * var(--picture-ratio, 1)), var(--picture-max-width, 100%));
+}
+
+.viewer__stage.is-together .viewer__image--second {
+  display: block;
+}
+
+@media (max-width: 40rem) {
+  .viewer__stage.is-together {
+    grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .viewer__stage.is-together .viewer__image {
+    width: min(100cqw, calc(50cqh * var(--picture-ratio, 1)), var(--picture-max-width, 100%));
+  }
+}
+
 /* A work with notes: the picture moves left to make room for "About the work" on the right. On narrow screens
    the picture keeps the whole stage and the notes stay out of the way. */
 .viewer__notes {

@@ -31,6 +31,7 @@
   function create(dialog, { findOrigin = () => null, onChange = () => {} } = {}) {
     const stage = dialog.querySelector('.viewer__stage');
     const image = dialog.querySelector('.viewer__image');
+    const second = dialog.querySelector('.viewer__image--second');
     const title = dialog.querySelector('.viewer__title');
     const meta = dialog.querySelector('.viewer__meta');
     const notes = dialog.querySelector('.viewer__notes');
@@ -43,23 +44,45 @@
     let ownsHistoryEntry = false; // true when Back should close the viewer
     let closingFromHistory = false;
 
-    image.addEventListener('load', () => image.classList.add('is-loaded'));
-    image.addEventListener('error', () => image.classList.add('is-loaded'));
+    [image, second].forEach((picture) => {
+      picture.addEventListener('load', () => picture.classList.add('is-loaded'));
+      picture.addEventListener('error', () => picture.classList.add('is-loaded'));
+    });
+
+    /** A set with `together` (works-data.js) is one step of the viewer: all its works are shown at once. */
+    const unitKey = (work) => (work.together && work.set ? `set:${work.set}` : work.id);
+    const unitCount = () => new Set(works.map(unitKey)).size;
+
+    /** The works shown with `works[i]`: its whole set when the set is meant to be seen together, else itself. */
+    function groupAt(i) {
+      const work = works[i];
+      return work.together && work.set ? works.filter((entry) => entry.set === work.set).slice(0, 2) : [work];
+    }
+
+    function paint(picture, work, sizes) {
+      picture.classList.remove('is-loaded');
+      picture.alt = U.altText(work);
+      picture.width = work.w;
+      picture.height = work.h;
+      // The CSS fits the picture to the stage; small photographs enlarge to at most twice their real size.
+      picture.style.setProperty('--picture-ratio', (work.w / work.h).toFixed(4));
+      picture.style.setProperty('--picture-max-width', `${work.w * MAX_ENLARGEMENT}px`);
+      picture.sizes = sizes;
+      picture.srcset = U.buildSrcset(work);
+      picture.src = U.fallbackUrl(work);
+    }
 
     function render() {
-      const work = works[index];
+      const group = groupAt(index);
+      index = works.indexOf(group[0]); // a set shown together is always "at" its first work
+      const work = group[0];
       const caption = U.captionParts(work);
+      const together = group.length > 1;
 
-      image.classList.remove('is-loaded');
-      image.alt = U.altText(work);
-      image.width = work.w;
-      image.height = work.h;
-      // The CSS fits the picture to the stage; small photographs enlarge to at most twice their real size.
-      image.style.setProperty('--picture-ratio', (work.w / work.h).toFixed(4));
-      image.style.setProperty('--picture-max-width', `${work.w * MAX_ENLARGEMENT}px`);
-      image.sizes = '100vw';
-      image.srcset = U.buildSrcset(work);
-      image.src = U.fallbackUrl(work);
+      paint(image, work, together ? '(min-width: 40rem) 50vw, 100vw' : '100vw');
+      second.hidden = !together;
+      if (together) paint(second, group[1], '(min-width: 40rem) 50vw, 100vw');
+      stage.classList.toggle('is-together', together);
 
       title.textContent = caption.title;
       meta.textContent = caption.meta;
@@ -67,9 +90,10 @@
       notesText.textContent = work.notes || '';
       notes.hidden = !work.notes;
       stage.classList.toggle('has-notes', Boolean(work.notes));
-      position.textContent = `${index + 1} / ${works.length}`;
+      position.textContent = `${new Set(works.slice(0, index + 1).map(unitKey)).size} / ${unitCount()}`;
+      position.hidden = unitCount() < 2; // a set shown together opened alone has nothing to count
       stepButtons.forEach((button) => {
-        button.hidden = works.length < 2;
+        button.hidden = unitCount() < 2;
       });
       onChange(work);
     }
@@ -123,9 +147,12 @@
     }
 
     function step(delta) {
-      if (works.length < 2) return;
+      if (unitCount() < 2) return;
       transitionPicture(() => {
-        index = (index + delta + works.length) % works.length;
+        // Past the whole set when it is shown together, not just past one of its works.
+        const group = groupAt(index);
+        const edge = delta > 0 ? works.indexOf(group[group.length - 1]) : works.indexOf(group[0]);
+        index = (edge + delta + works.length) % works.length;
         render();
         history.replaceState({ lightbox: true }, '', U.hashForWork(works[index]));
       });
@@ -227,7 +254,7 @@
 
     /** The picture's box is the picture itself, so any other click (not on the page counter) is "outside". */
     function isOutsideWork(event) {
-      return event.target !== image && !event.target.closest('.viewer__count');
+      return event.target !== image && event.target !== second && !event.target.closest('.viewer__count');
     }
 
     dialog.addEventListener('keydown', (event) => {

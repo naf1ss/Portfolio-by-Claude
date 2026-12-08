@@ -618,3 +618,14 @@ test('isArchived keeps a set whole: archived only when every member is old', () 
   assert.equal(U.isArchived(oldPair[1], 2023, oldPair), true);
   assert.equal(U.isArchived(work({ year: null }), 2023), false, 'an undated work stays with the recent ones');
 });
+
+test('a set shown together has two works with their own view, and the grid still groups them', () => {
+  const heart = ARTWORKS.filter((work) => work.set === 'heart-bowl');
+  assert.equal(heart.length, 2);
+  assert.ok(heart.every((work) => work.together && work.setTitle === 'Heart bowl'));
+  assert.deepEqual(heart.map((work) => work.view), ['top view', 'bottom view']);
+  assert.match(U.altText(heart[1]), /bottom view$/);
+  const grouped = U.groupSets(ARTWORKS.filter((work) => work.category === 'ceramics' && !work.hidden));
+  const at = grouped.findIndex((work) => work.id === heart[0].id);
+  assert.equal(grouped[at + 1].id, heart[1].id);
+});
