@@ -242,18 +242,39 @@
       });
     });
 
-    // Picking it up and throwing it
+    // Picking it up and throwing it. The dot sits under the name being pointed at, so a plain click on it must
+    // reach that name: the dot is only picked up once the pointer has moved, and a click without movement is
+    // passed to whatever lies beneath.
+    const DRAG_THRESHOLD = 5; // px
     let trail = [];
-    ball.addEventListener('pointerdown', (event) => {
-      if (!active()) return;
-      event.preventDefault();
-      ball.setPointerCapture(event.pointerId);
+    let press = null;
+
+    function pickUp() {
       ball.classList.add('is-held');
       ball.classList.remove('is-away');
       mode = 'held';
       trail = [];
+    }
+
+    /** Re-sends a click that landed on the dot to the link under it, keeping modifier keys (open in a new tab). */
+    function clickThrough(event) {
+      ball.style.pointerEvents = 'none';
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      ball.style.pointerEvents = '';
+      const link = target && target.closest('a');
+      if (!link) return;
+      const { ctrlKey, metaKey, shiftKey, altKey } = event;
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey, metaKey, shiftKey, altKey }));
+    }
+
+    ball.addEventListener('pointerdown', (event) => {
+      if (!active() || event.button !== 0) return;
+      event.preventDefault();
+      ball.setPointerCapture(event.pointerId);
+      press = { x: event.clientX, y: event.clientY };
     });
     ball.addEventListener('pointermove', (event) => {
+      if (press && mode !== 'held' && Math.hypot(event.clientX - press.x, event.clientY - press.y) > DRAG_THRESHOLD) pickUp();
       if (mode !== 'held') return;
       const area = headerBox();
       pos = {
@@ -264,8 +285,13 @@
       trail = trail.filter((point) => event.timeStamp - point.t < 90);
       draw();
     });
-    const release = () => {
-      if (mode !== 'held') return;
+    const release = (event) => {
+      const pressed = press;
+      press = null;
+      if (mode !== 'held') {
+        if (pressed && event.type === 'pointerup') clickThrough(event);
+        return;
+      }
       ball.classList.remove('is-held');
       const first = trail[0];
       const last = trail[trail.length - 1];

@@ -8534,7 +8534,7 @@ body[data-gallery-view='wall'] .site-header {
   .nav-ball::before {
     content: '';
     position: absolute;
-    inset: -9px;
+    inset: -5px;
     border-radius: 50%;
   }
 
