@@ -8464,9 +8464,10 @@ body {
    Dust drifting across the whole header, stirred by the pointer: dark specks on the light theme, pale on the
    dark. The page names and the wordmark cast long soft shadows (--sun-x) and lift under the pointer. */
 :root {
+  /* Light theme: kept faint, since eight stacked shadows and dark specks read as smudges on white. */
   --dust-rgb: 70 58 44;
-  --dust-alpha: 0.5;
-  --light-shadow: color-mix(in srgb, var(--ink) 9%, transparent);
+  --dust-alpha: 0.26;
+  --light-shadow: color-mix(in srgb, var(--ink) 3.5%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
