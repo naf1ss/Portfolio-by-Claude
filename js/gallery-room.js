@@ -76,7 +76,7 @@
     const line = element('span', 'room__title-text');
     text.split(/(?<=:)\s+/).forEach((part, i) => {
       if (i) line.append(' ', document.createElement('br')); // the space keeps copied and spoken text intact
-      line.append(part);
+      R.titleRuns(part).forEach((run) => line.append(run.keep ? element('span', 'room__keep', run.text) : run.text));
     });
     title.append(line);
     return title;

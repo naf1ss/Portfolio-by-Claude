@@ -5319,6 +5319,10 @@ body[data-gallery-view='wall'] .medium-capsule {
   text-wrap: balance;
 }
 
+.room__keep {
+  white-space: nowrap; /* "Wordsworth’s" never splits before the apostrophe */
+}
+
 .room__rule {
   display: block;
   width: 2.25rem;

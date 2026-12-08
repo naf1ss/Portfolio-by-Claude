@@ -118,3 +118,16 @@ test('frameKind: works on paper are matted whatever their category; canvases and
   assert.equal(R.frameKind({ category: 'print', medium: 'Intaglio' }), 'paper');
   assert.equal(R.frameKind({ category: 'drawing', medium: 'Charcoal' }), 'paper');
 });
+
+test('titleRuns keeps a word with an apostrophe whole and leaves the rest alone', () => {
+  assert.deepEqual(R.titleRuns('Wordsworth\u2019s Cottage'), [
+    { text: 'Wordsworth\u2019s', keep: true },
+    { text: ' Cottage', keep: false },
+  ]);
+  assert.deepEqual(R.titleRuns("Don't Look Back"), [
+    { text: "Don't", keep: true },
+    { text: ' Look Back', keep: false },
+  ]);
+  assert.deepEqual(R.titleRuns('Horizon'), [{ text: 'Horizon', keep: false }]);
+  assert.deepEqual(R.titleRuns(''), []);
+});

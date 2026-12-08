@@ -195,7 +195,20 @@
     return sections.findIndex((section) => section.works.some((work) => work.id === workId));
   }
 
+  /**
+   * Splits a title into runs of text, flagging each word that holds an apostrophe ("Wordsworth’s"). A browser may
+   * start a new line at an apostrophe, leaving "’s" alone at the front of the next one; the caller keeps the
+   * flagged words whole.
+   */
+  function titleRuns(text) {
+    return String(text)
+      .split(/(\S*[\u2019']\S*)/)
+      .map((part, i) => ({ text: part, keep: i % 2 === 1 }))
+      .filter((run) => run.text);
+  }
+
   return {
+    titleRuns,
     FRAMING,
     GROUP_SPACING_IN,
     WALL_CATEGORIES,
