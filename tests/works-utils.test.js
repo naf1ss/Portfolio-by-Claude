@@ -224,14 +224,14 @@ test(
 
 const ThemeUtils = require('../js/theme-utils.js');
 
-test('theme: a saved choice beats the device setting', () => {
-  assert.equal(ThemeUtils.resolveTheme({ chosen: 'light', systemPrefersDark: true }), 'light');
-  assert.equal(ThemeUtils.resolveTheme({ chosen: 'dark', systemPrefersDark: false }), 'dark');
+test('theme: a saved choice wins', () => {
+  assert.equal(ThemeUtils.resolveTheme({ chosen: 'light' }), 'light');
+  assert.equal(ThemeUtils.resolveTheme({ chosen: 'dark' }), 'dark');
 });
 
-test('theme: with no (or an invalid) choice the device setting decides', () => {
-  assert.equal(ThemeUtils.resolveTheme({ chosen: null, systemPrefersDark: true }), 'dark');
-  assert.equal(ThemeUtils.resolveTheme({ chosen: 'sepia', systemPrefersDark: false }), 'light');
+test('theme: with no (or an invalid) choice the site opens in dark', () => {
+  assert.equal(ThemeUtils.resolveTheme({ chosen: null }), 'dark');
+  assert.equal(ThemeUtils.resolveTheme({ chosen: 'sepia' }), 'dark');
   assert.equal(ThemeUtils.parseTheme(undefined), null);
 });
 

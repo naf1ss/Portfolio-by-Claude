@@ -70,7 +70,7 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark; /* the site opens in dark; js/theme.js sets data-theme before first paint */
 
   /* Light values below are the fallback for browsers without light-dark(). */
   /* Text is only ever black, white or the accent (blue on light, red on dark; AA
@@ -105,8 +105,8 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark values come from light-dark(), which follows the device setting until a
-   visitor picks a theme with the toggle (js/theme.js sets data-theme). */
+/* Dark values come from light-dark(), which follows color-scheme: dark by default, light once a
+   visitor picks it with the toggle (js/theme.js sets data-theme). */
 @supports (color: light-dark(#000, #fff)) {
   :root {
     --paper: light-dark(#fff, #0a0a0a);
@@ -8538,10 +8538,9 @@ body[data-gallery-view='wall'] .site-header {
   }
 }
 
-/* ---------- Throw the dot (js/header-dot.js) ----------
+/* ---------- The header dot (js/header-dot.js) ----------
    On wide screens the accent dot under the current page hops to the name under the pointer, and the names lean
-   toward it. Thrown at a name, the dot knocks it over and swells to fill the screen; the next page opens as it
-   shrinks back into place. */
+   toward it. The dot ignores the pointer, so clicks always reach the names. */
 .nav-ball {
   display: none;
 }
@@ -8562,21 +8561,8 @@ body[data-gallery-view='wall'] .site-header {
     border-radius: 50%;
     background: var(--accent);
     box-shadow: calc(var(--sun-x, 1) * 3px) 3px 3px var(--light-shadow);
-    cursor: grab;
-    touch-action: none;
+    pointer-events: none;
     transition: opacity 0.3s var(--ease);
-  }
-
-  .nav-ball::before {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-  }
-
-  .nav-ball.is-held {
-    cursor: grabbing;
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
   }
 
   .nav-ball.is-away {
@@ -8593,47 +8579,6 @@ body[data-gallery-view='wall'] .site-header {
   .site-header .site-nav > ul > li > a:is(:hover, :focus-visible) {
     translate: calc(var(--lean, 0) * 3px) -3px;
   }
-
-  .site-header .site-nav > ul > li > a.is-hit {
-    animation: knocked-over 0.6s var(--ease) forwards;
-  }
-}
-
-@keyframes knocked-over {
-  30% { rotate: -14deg; translate: -2px -6px; }
-  100% { rotate: 80deg; translate: 10px 4px; opacity: 0.3; }
-}
-
-.dot-wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: var(--accent);
-  pointer-events: none;
-  animation: dot-swell 0.55s cubic-bezier(0.7, 0, 0.3, 1) forwards;
-}
-
-.dot-wipe.is-arriving {
-  animation: dot-shrink 0.65s 0.05s cubic-bezier(0.7, 0, 0.3, 1) both;
-}
-
-@keyframes dot-swell {
-  from { clip-path: circle(4px at var(--at)); }
-  to { clip-path: circle(150vmax at var(--at)); }
-}
-
-@keyframes dot-shrink {
-  from { clip-path: circle(150vmax at var(--at)); }
-  to { clip-path: circle(4px at var(--at)); }
-}
-
-/* A page reached by a throw starts under the dot (js/motion.js), until the dot's own shrinking takes over. */
-:root.arrive-throw:not(.is-dot-landing)::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 91;
-  background: var(--accent);
 }
 
 /* Phones: the pages' card lands with a bounce, as the dot would. */
@@ -8653,7 +8598,6 @@ body[data-gallery-view='wall'] .site-header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot-wipe,
   .is-menu-open .site-nav > ul {
     animation: none !important;
   }

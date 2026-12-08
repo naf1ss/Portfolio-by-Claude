@@ -1,23 +1,21 @@
 /**
- * Light / dark theme. Follows the device setting until the visitor uses the
- * window in the header (curtains open: light; drawn: dark); that choice is remembered in this browser. Holding the
- * toggle down (or Shift + click / Shift + Enter) forgets the choice and goes
- * back to following the device.
+ * Light / dark theme. The site opens in dark for everyone; the visitor can open the curtains of the window in
+ * the header for light (drawn: dark), and that choice is remembered in this browser. Holding the toggle down
+ * (or Shift + click) forgets the choice and goes back to dark.
  *
  * Loaded synchronously in <head> so a saved choice is applied before the first
  * paint (no flash of the wrong theme). The CSS does the rest: it reads
- * color-scheme, which this script sets through <html data-theme>.
+ * color-scheme, which this script sets through <html data-theme>, always set to light or dark.
  */
 (function () {
   'use strict';
 
-  const { parseTheme, resolveTheme, oppositeTheme } = window.ThemeUtils;
+  const { parseTheme, resolveTheme, oppositeTheme, DEFAULT_THEME } = window.ThemeUtils;
   const STORAGE_KEY = 'theme';
   const HOLD_TO_RESET_MS = 650;
   const STATUS_VISIBLE_MS = 2200;
 
   const root = document.documentElement;
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Storage can throw (private windows, blocked site data); the theme still works without it.
@@ -38,10 +36,10 @@
     }
   }
 
-  const currentTheme = () => resolveTheme({ chosen: root.dataset.theme, systemPrefersDark: systemDark.matches });
+  const currentTheme = () => resolveTheme({ chosen: root.dataset.theme });
 
   const savedChoice = readChoice();
-  if (savedChoice) root.dataset.theme = savedChoice;
+  root.dataset.theme = savedChoice || DEFAULT_THEME;
 
   // The switch is a small white-framed window onto sunlit green hills under a blue sky, with sand sheer curtains
   // on a brass rod: open for the light theme, drawn for the dark. Drawn in SVG, 60 x 76 units.
@@ -93,7 +91,7 @@
     button.type = 'button';
     button.className = 'theme-toggle';
     button.setAttribute('aria-label', 'Dark mode');
-    button.title = 'Draw or open the curtains. Hold to follow your device.';
+    button.title = 'Draw or open the curtains. Hold to go back to dark.';
     button.innerHTML = WINDOW;
     return button;
   }
@@ -103,14 +101,13 @@
   }
 
   /**
-   * Sets the theme (null = follow the device). Going light, the new theme grows out of the window as a circle;
+   * Sets the theme (null = back to the default). Going light, the new theme grows out of the window as a circle;
    * going dark, the light theme shrinks back into the window. Falls back to an instant change without view
    * transitions or with reduced motion.
    */
   function applyTheme(theme, origin) {
     const apply = () => {
-      if (theme) root.dataset.theme = theme;
-      else delete root.dataset.theme;
+      root.dataset.theme = theme || DEFAULT_THEME;
     };
     if (!document.startViewTransition || reducedMotion.matches) {
       apply();
@@ -119,7 +116,7 @@
 
     // The reveal itself is CSS keyframes on the view-transition snapshots (see "theme reveal" in styles.css):
     // they apply from the transition's very first frame, so the new theme can never flash in whole first.
-    const goingDark = resolveTheme({ chosen: theme, systemPrefersDark: systemDark.matches }) === 'dark';
+    const goingDark = resolveTheme({ chosen: theme }) === 'dark';
     const radius = Math.hypot(Math.max(origin.x, innerWidth - origin.x), Math.max(origin.y, innerHeight - origin.y));
     root.style.setProperty('--theme-x', `${origin.x}px`);
     root.style.setProperty('--theme-y', `${origin.y}px`);
@@ -161,13 +158,12 @@
     function chooseTheme(theme) {
       saveChoice(theme);
       applyTheme(theme, originOf());
-      // The device setting decides when nothing is chosen.
-      button.setAttribute('aria-pressed', String((theme || (systemDark.matches ? 'dark' : 'light')) === 'dark'));
+      button.setAttribute('aria-pressed', String(resolveTheme({ chosen: theme }) === 'dark'));
     }
 
-    function followDevice() {
+    function resetTheme() {
       chooseTheme(null);
-      announce('Following your device');
+      announce('Back to dark');
     }
 
     // A long press resets; the click that ends it must not also toggle.
@@ -177,7 +173,7 @@
       holdFired = false;
       holdTimer = setTimeout(() => {
         holdFired = true;
-        followDevice();
+        resetTheme();
       }, HOLD_TO_RESET_MS);
     });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((type) =>
@@ -190,11 +186,9 @@
         holdFired = false;
         return;
       }
-      if (event.shiftKey) followDevice();
+      if (event.shiftKey) resetTheme();
       else chooseTheme(oppositeTheme(currentTheme()));
     });
 
-    // With no saved choice the page follows the device, including live changes.
-    systemDark.addEventListener('change', () => reflect(button));
   });
 })();

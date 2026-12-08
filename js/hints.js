@@ -102,10 +102,9 @@
     );
   }
 
-  /** The theme the page is showing now: the visitor's choice, else the device's. */
+  /** The theme the page is showing now (theme.js always sets it; dark is the default). */
   function currentTheme() {
-    if (root.dataset.theme === 'dark' || root.dataset.theme === 'light') return root.dataset.theme;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return root.dataset.theme === 'light' ? 'light' : 'dark';
   }
 
   window.Hints = { show, currentTheme };
