@@ -1,0 +1,17 @@
+---
+title: Hide my visits — nuances by nafis
+description: A private switch that keeps the site owner's own visits out of the visitor counts.
+robots: noindex
+scripts: hide-visits
+---
+  <main id="main" class="wrap lost">
+    <header class="lost__head" data-hide-visits>
+      <h1 class="contact__title lost__title">Hide my visits<span class="contact__dot" aria-hidden="true">.</span></h1>
+      <p class="contact__lede">A switch for the site's owner. It keeps visits from this browser out of the visitor counts. Each browser, on each device, needs it once.</p>
+      <p class="contact__lede" data-hide-visits-status aria-live="polite"></p>
+      <p class="lost__links">
+        <button class="button button--solid" type="button" data-hide-visits-toggle></button>
+        <a class="button" href="./">Home</a>
+      </p>
+    </header>
+  </main>

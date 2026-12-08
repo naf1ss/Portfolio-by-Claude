@@ -15,7 +15,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { contactEntries } = require('../js/contact-utils.js');
-const { renderPage, renderRedirect, resolveNav } = require('./page-builder.js');
+const { parsePage, renderPage, renderRedirect, resolveNav } = require('./page-builder.js');
 const seo = require('./seo.js');
 const SERIES = require('../js/series-data.js');
 const PROJECTS = require('../js/projects-data.js');
@@ -131,8 +131,12 @@ function build() {
     return { file: from, html: renderRedirect(to, `${parts.site.url}${to}`) };
   });
 
-  // Search engines: every public page except the 404 page and the redirects.
-  const listed = pages.map(({ file }) => file).filter((file) => file !== '404.html');
+  // Search engines: every public page except the 404 page, the redirects and pages marked noindex.
+  const isNoindex = (file) => {
+    const source = sources[path.basename(file, '.html')];
+    return Boolean(source) && /noindex/.test(parsePage(source).meta.robots || '');
+  };
+  const listed = pages.map(({ file }) => file).filter((file) => file !== '404.html' && !isNoindex(file));
   const htmlOf = new Map(pages.map(({ file, html }) => [file, html]));
   const hashes = Object.fromEntries(listed.map((file) => [file, fingerprint(htmlOf.get(file), pageData(file))]));
   const manifest = nextManifest(readManifest(), hashes, { today: today(), seed: committedDate });

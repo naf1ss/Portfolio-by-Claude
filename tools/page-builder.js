@@ -244,6 +244,8 @@ function renderPage(name, source, { layout, partials, site, contactLinks = [] },
   const file = extras.file || `${name}.html`;
   // Pages served from any address (the 404 page) have no single address of their own.
   const canonical = meta.base || !site.url ? '' : `  <link rel="canonical" href="${pageUrl(site, file)}">\n  <meta property="og:url" content="${pageUrl(site, file)}">`;
+  // A page marked `robots: noindex` in its front matter stays out of search results (and, in build-pages, the sitemap).
+  const robotsTag = meta.robots ? `\n  <meta name="robots" content="${assertAttributeSafe('robots', meta.robots)}">` : '';
   const ogImage = meta['og-image'] || site.ogImage;
   const ogImageTags = ogImage && site.url
     ? [
@@ -271,7 +273,7 @@ function renderPage(name, source, { layout, partials, site, contactLinks = [] },
     base: meta.base ? `  <base href="${assertAttributeSafe('base', meta.base)}">` : '',
     fontPreloads: renderFontPreloads(site.fonts),
     scripts: renderScripts(site, scripts),
-    canonical,
+    canonical: canonical + robotsTag,
     ogImage: ogImageTags,
     jsonLd: renderJsonLd(extras.jsonLd),
   });
