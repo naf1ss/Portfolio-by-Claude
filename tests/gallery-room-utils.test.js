@@ -119,15 +119,15 @@ test('frameKind: works on paper are matted whatever their category; canvases and
   assert.equal(R.frameKind({ category: 'drawing', medium: 'Charcoal' }), 'paper');
 });
 
-test('titleRuns keeps a word with an apostrophe whole and leaves the rest alone', () => {
-  assert.deepEqual(R.titleRuns('Wordsworth\u2019s Cottage'), [
-    { text: 'Wordsworth\u2019s', keep: true },
-    { text: ' Cottage', keep: false },
-  ]);
-  assert.deepEqual(R.titleRuns("Don't Look Back"), [
-    { text: "Don't", keep: true },
-    { text: ' Look Back', keep: false },
-  ]);
-  assert.deepEqual(R.titleRuns('Horizon'), [{ text: 'Horizon', keep: false }]);
-  assert.deepEqual(R.titleRuns(''), []);
+test('titleWords splits a title into whole words', () => {
+  assert.deepEqual(R.titleWords('Wordsworth\u2019s  Cottage'), ['Wordsworth\u2019s', 'Cottage']);
+  assert.deepEqual(R.titleWords(''), []);
+});
+
+test('titleScale shrinks only a title whose widest word is too wide, and never below the floor', () => {
+  assert.equal(R.titleScale(288, 250), 1);
+  assert.equal(R.titleScale(288, 288), 1);
+  assert.equal(R.titleScale(288, 360), 0.8);
+  assert.equal(R.titleScale(100, 1000), 0.55);
+  assert.equal(R.titleScale(0, 100), 1);
 });

@@ -76,7 +76,10 @@
     const line = element('span', 'room__title-text');
     text.split(/(?<=:)\s+/).forEach((part, i) => {
       if (i) line.append(' ', document.createElement('br')); // the space keeps copied and spoken text intact
-      R.titleRuns(part).forEach((run) => line.append(run.keep ? element('span', 'room__keep', run.text) : run.text));
+      R.titleWords(part).forEach((word, j) => {
+        if (j) line.append(' ');
+        line.append(element('span', 'room__word', word));
+      });
     });
     title.append(line);
     return title;
@@ -441,8 +444,19 @@
           });
         }
       });
+      fitTitles();
       centreNotes();
       place(false);
+    }
+
+    /** A title never wraps inside a word, so the widest word sets the size: shrink the title until it fits its label. */
+    function fitTitles() {
+      parts.track.querySelectorAll('.room__title').forEach((title) => {
+        title.style.removeProperty('font-size');
+        const widest = Math.max(0, ...Array.from(title.querySelectorAll('.room__word'), (word) => word.offsetWidth));
+        const scale = R.titleScale(title.clientWidth, widest);
+        if (scale < 1) title.style.fontSize = `${(parseFloat(getComputedStyle(title).fontSize) * scale).toFixed(2)}px`;
+      });
     }
 
     /**

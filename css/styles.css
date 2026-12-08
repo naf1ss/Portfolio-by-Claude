@@ -5319,8 +5319,8 @@ body[data-gallery-view='wall'] .medium-capsule {
   text-wrap: balance;
 }
 
-.room__keep {
-  white-space: nowrap; /* "Wordsworth’s" never splits before the apostrophe */
+.room__word {
+  white-space: nowrap; /* a word is never split; the title is shrunk to fit instead (gallery-room.js, fitTitles) */
 }
 
 .room__rule {

@@ -195,20 +195,23 @@
     return sections.findIndex((section) => section.works.some((work) => work.id === workId));
   }
 
+  /** The words of a title. Each is kept whole on its line (a browser may otherwise break "Wordsworth’s" at its apostrophe). */
+  function titleWords(text) {
+    return String(text).split(/\s+/).filter(Boolean);
+  }
+
   /**
-   * Splits a title into runs of text, flagging each word that holds an apostrophe ("Wordsworth’s"). A browser may
-   * start a new line at an apostrophe, leaving "’s" alone at the front of the next one; the caller keeps the
-   * flagged words whole.
+   * How much to shrink a title so its widest word fits the label: 1 when it already fits, never below `floor`
+   * (so a very long word is shown smaller, not tiny).
    */
-  function titleRuns(text) {
-    return String(text)
-      .split(/(\S*[\u2019']\S*)/)
-      .map((part, i) => ({ text: part, keep: i % 2 === 1 }))
-      .filter((run) => run.text);
+  function titleScale(available, widestWord, floor = 0.55) {
+    if (!(widestWord > available) || !(available > 0)) return 1;
+    return Math.max(floor, available / widestWord);
   }
 
   return {
-    titleRuns,
+    titleWords,
+    titleScale,
     FRAMING,
     GROUP_SPACING_IN,
     WALL_CATEGORIES,
