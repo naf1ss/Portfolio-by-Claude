@@ -3346,19 +3346,8 @@ html {
   line-height: 0.78;
 }
 
-/* The text-only About: one wide column, with a small heading before the part outside the studio. */
-.about--text .about__body {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'title' 'text';
-  grid-template-rows: auto;
-}
-
-.about--text .about__text {
-  max-width: 38rem;
-}
-
 /* The lead opens with "I’m", which a display initial would split. */
-.about--text .about__lead::first-letter {
+.about__lead--plain::first-letter {
   float: none;
   margin: 0;
   font-family: inherit;
@@ -3366,14 +3355,162 @@ html {
   line-height: inherit;
 }
 
-.about__heading {
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
+/* ---------- About: the other gallery ----------
+   Meals, places and games hung like a small exhibition: each piece has a wall label, and the pieces sit at
+   different sizes and heights rather than in rows. */
+.wall {
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+.wall__head {
+  max-width: 40rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.wall__title {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
+  font-size: var(--step-3);
   font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.1;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.wall__intro {
+  margin-top: 1rem;
+  font-family: var(--font-prose);
+  font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.wall__pieces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.piece {
+  margin: 0;
+  min-width: 0;
+}
+
+.piece__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .piece:hover .piece__image {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* The wall label: title, then medium and year, then a note, set apart by size and style, not colour. */
+.piece__label {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.piece__title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.piece__meta {
+  font-style: italic;
+}
+
+.piece__note {
+  font-family: var(--font-prose);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* Pieces without a photograph are labels in their own right. */
+.piece--chess,
+.piece--facts {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--rule);
+}
+
+.piece--chess .piece__title,
+.piece--facts .piece__title {
+  margin: 0;
+}
+
+.piece__count {
+  margin: 0.25rem 0;
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--accent);
+}
+
+.facts {
+  margin: 1rem 0 0;
+  padding-left: 1.4em;
+  font-family: var(--font-prose);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.facts li + li {
+  margin-top: 0.6em;
+}
+
+.facts li::marker {
+  font-family: var(--font-text);
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.about__links--end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+/* Phones: two columns, the wide pieces across both. */
+@media (max-width: 39.99rem) {
+  .piece--food-1,
+  .piece--travel-1,
+  .piece--travel-2,
+  .piece--chess,
+  .piece--facts {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Wide screens: twelve columns, uneven sizes and heights. */
+@media (min-width: 40rem) {
+  .wall__pieces {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .piece--food-1 { grid-column: 1 / span 7; }
+  .piece--chess { grid-column: 9 / span 4; margin-top: 3rem; }
+  .piece--play { grid-column: 1 / span 4; margin-top: 1rem; }
+  .piece--travel-1 { grid-column: 5 / span 8; margin-top: 4rem; }
+  .piece--facts { grid-column: 1 / span 5; }
+  .piece--food-2 { grid-column: 6 / span 7; margin-top: 2rem; }
+  .piece--food-3 { grid-column: 1 / span 4; }
+  .piece--travel-2 { grid-column: 5 / span 8; margin-top: 3rem; }
 }
 
 /* One sentence from the statement, pulled out as a break between its halves. */

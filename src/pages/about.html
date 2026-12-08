@@ -1,25 +1,111 @@
 ---
 title: About — Md Nafisul Hasan Sami
 description: About Md Nafisul Hasan Sami, a multidisciplinary artist studying Art Studio and Mathematics, with a minor in Data Science, at Gettysburg College, and what he does outside the studio.
+scripts: contact-utils, site-config, about
 ---
-  <main id="main" class="wrap about about--text">
+  <main id="main" class="wrap about">
     <div class="about__body">
       <h1 class="about__title" data-reveal-on-load>Hi, I’m Nafis<span class="about__dot">.</span></h1>
 
+      <figure class="about__figure" data-reveal-on-load>
+        <img class="about__image"
+             src="images/about/portrait-800.webp"
+             srcset="images/about/portrait-800.webp 800w, images/about/portrait-1600.webp 1600w"
+             sizes="(min-width: 56rem) 46vw, 90vw"
+             width="1600" height="1897" alt="Nafis, painted in bold, colourful brushstrokes">
+      </figure>
+
       <div class="about__text">
-        <p class="about__lead" data-reveal-on-load>I’m studying Art Studio and Mathematics at Gettysburg College, with a minor in Data Science. My interests cover quite a bit of ground, as that combination probably suggests.</p>
+        <p class="about__lead about__lead--plain" data-reveal-on-load>I’m a multidisciplinary artist studying Art Studio and Mathematics at Gettysburg College, with a minor in Data Science. My interests cover quite a bit of ground, as that combination probably suggests.</p>
         <p data-reveal-on-load>This website mostly holds my artwork, but there’s more to me than what ends up in the gallery.</p>
-
-        <h2 class="about__heading" data-reveal-on-load>Outside the studio</h2>
-        <p data-reveal-on-load>I love to cook, so I’m giving some of my meals a little space here too. Consider this the other gallery—although these works have generally already been eaten.</p>
-        <p data-reveal-on-load>I also love playing soccer, ping pong, and chess. Two involve chasing a ball; the other lets me sit down.</p>
-        <p data-reveal-on-load>Between making art, studying, cooking, and playing, there’s usually something to keep me occupied. This page is a small introduction to those other parts of my life. I’m glad you’re here.</p>
-
         <p class="about__links" data-reveal-on-load>
           <a class="button button--solid" href="artist-statement">Read the artist statement</a>
           <a class="button" href="gallery">See the work</a>
-          <a class="button" href="contact">Say hello</a>
         </p>
       </div>
     </div>
+
+    <section class="wall" aria-labelledby="wall-heading">
+      <header class="wall__head" data-reveal-on-load>
+        <h2 class="wall__title" id="wall-heading">The other gallery</h2>
+        <p class="wall__intro">I love to cook, so some of my meals get a little space here too. These works have generally already been eaten.</p>
+      </header>
+
+      <div class="wall__pieces" data-reveal-group>
+        <figure class="piece piece--food-1">
+          <img class="piece__image" src="images/about/placeholder-food-1.jpg" width="1100" height="734" loading="lazy" alt="Placeholder photo of a plated meal">
+          <figcaption class="piece__label">
+            <span class="piece__title">Dish name</span>
+            <span class="piece__meta">Ingredients, listed like a medium · 2026</span>
+            <span class="piece__note">One line about making it. Placeholder photo and text.</span>
+          </figcaption>
+        </figure>
+
+        <aside class="piece piece--chess" data-chess-card hidden>
+          <p class="piece__title">Chess</p>
+          <p class="piece__count"><span data-chess-days></span></p>
+          <p class="piece__meta">days in a row on Chess.com</p>
+        </aside>
+
+        <figure class="piece piece--play">
+          <img class="piece__image" src="images/about/placeholder-play-1.jpg" width="1100" height="1422" loading="lazy" alt="Placeholder photo of a soccer player mid-kick">
+          <figcaption class="piece__label">
+            <span class="piece__title">Soccer</span>
+            <span class="piece__meta">Pitch, weekends</span>
+            <span class="piece__note">Placeholder: a line about how you play.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="piece piece--travel-1">
+          <img class="piece__image" src="images/about/placeholder-travel-1.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of green hills at dusk">
+          <figcaption class="piece__label">
+            <span class="piece__title">A place I’ve been</span>
+            <span class="piece__meta">Where, and when</span>
+            <span class="piece__note">Placeholder: the memory you still bring up.</span>
+          </figcaption>
+        </figure>
+
+        <section class="piece piece--facts" aria-labelledby="facts-title">
+          <h3 class="piece__title" id="facts-title">A few true things</h3>
+          <ol class="facts">
+            <li>I study Art Studio and Mathematics, with a minor in Data Science.</li>
+            <li>Placeholder: a true thing about you.</li>
+            <li>Placeholder: a dish you keep getting wrong.</li>
+            <li>Placeholder: what you’ll lose at but still play.</li>
+          </ol>
+        </section>
+
+        <figure class="piece piece--food-2">
+          <img class="piece__image" src="images/about/placeholder-food-2.jpg" width="1100" height="733" loading="lazy" alt="Placeholder photo of three plated dishes from above">
+          <figcaption class="piece__label">
+            <span class="piece__title">Another dish</span>
+            <span class="piece__meta">Ingredients · 2026</span>
+            <span class="piece__note">Placeholder. Leftovers: none.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="piece piece--food-3">
+          <img class="piece__image" src="images/about/placeholder-food-3.jpg" width="1100" height="1650" loading="lazy" alt="Placeholder photo of a salad and orange juice">
+          <figcaption class="piece__label">
+            <span class="piece__title">A third dish</span>
+            <span class="piece__meta">Ingredients · 2026</span>
+            <span class="piece__note">Placeholder.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="piece piece--travel-2">
+          <img class="piece__image" src="images/about/placeholder-travel-2.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of a beach at sunset">
+          <figcaption class="piece__label">
+            <span class="piece__title">Somewhere else</span>
+            <span class="piece__meta">Where, and when</span>
+            <span class="piece__note">Placeholder.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="about__links about__links--end" data-reveal-on-load>
+      <a class="button button--solid" href="artist-statement">Read the artist statement</a>
+      <a class="button" href="contact">Say hello</a>
+    </p>
   </main>
