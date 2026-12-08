@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>/* An old link ending in .html shows its clean address instead; both are served. */ if (/\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);</script>
   <title>About — Md Nafisul Hasan Sami</title>
-  <meta name="description" content="Artist statement and about Md Nafisul Hasan Sami, a multidisciplinary artist working across painting, photography, ceramics, prints and digital media, studying at Gettysburg College.">
+  <meta name="description" content="About Md Nafisul Hasan Sami, a multidisciplinary artist studying Art Studio and Mathematics at Gettysburg College, and his artist statement.">
   <meta name="color-scheme" content="light dark">
   <meta name="google-site-verification" content="ndM4hwBcKy0bHFku2mNzfCcp5rxo7Vwe2YK5zk08MAM">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="bd9a9793-37f0-417c-a3f3-62854df6b3cb" data-domains="nuancesbynafis.com"></script>
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="nuances by nafis">
   <meta property="og:title" content="About — Md Nafisul Hasan Sami">
-  <meta property="og:description" content="Artist statement and about Md Nafisul Hasan Sami, a multidisciplinary artist working across painting, photography, ceramics, prints and digital media, studying at Gettysburg College.">
+  <meta property="og:description" content="About Md Nafisul Hasan Sami, a multidisciplinary artist studying Art Studio and Mathematics at Gettysburg College, and his artist statement.">
   <meta property="og:image" content="https://nuancesbynafis.com/images/og/site.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/kaushan-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=92acb34e">
+  <link rel="stylesheet" href="css/styles.css?v=89c7ea61">
   <script src="js/theme-utils.js?v=65f51760"></script>
   <script src="js/theme.js?v=ad4498b6"></script>
   <script src="js/site-menu.js?v=fea090eb"></script>
@@ -40,6 +40,7 @@
   <script src="js/works-utils.js?v=97c9173d" defer></script>
   <script src="js/works-photography.js?v=38325b99" defer></script>
   <script src="js/photo-brightness.js?v=f5447711" defer></script>
+  <script src="js/about-tabs.js?v=b8fb88c6" defer></script>
   <script src="js/painted-text.js?v=652abef6" defer></script>
   <script src="js/interactions.js?v=ed4ef9ac" defer></script>
 
@@ -93,9 +94,41 @@
     <span class="theme-toggle theme-toggle--slot" aria-hidden="true"></span>
   </header>
 
-  <main id="main" class="wrap about">
-    <section class="about__body" id="artist-statement" aria-labelledby="statement-title">
-      <h1 class="about__title" id="statement-title" data-reveal-on-load>Artist statement<span class="about__dot">.</span></h1>
+  <main id="main" class="wrap about" data-about-tabs>
+    <div class="about__switch" role="tablist" aria-label="About" data-reveal-on-load>
+      <button class="about__tab" type="button" role="tab" id="tab-me" aria-controls="me" data-tab="me">About me</button>
+      <button class="about__tab" type="button" role="tab" id="tab-statement" aria-controls="artist-statement" data-tab="artist-statement">Artist statement</button>
+    </div>
+
+    <section class="about__body about__body--me" id="me" role="tabpanel" aria-labelledby="tab-me">
+      <h1 class="about__title" data-reveal-on-load>Hi, I’m Nafis<span class="about__dot">.</span></h1>
+
+      <figure class="about__figure about__figure--photo" data-reveal-on-load>
+        <img class="about__image"
+             src="images/about/london-768.webp"
+             srcset="images/about/london-480.webp 480w, images/about/london-768.webp 768w"
+             sizes="(min-width: 56rem) 40vw, 90vw"
+             width="768" height="874" alt="Nafis by the Thames at night, with Tower Bridge lit up behind him">
+      </figure>
+
+      <div class="about__text">
+        <p class="about__lead about__lead--plain" data-reveal-on-load>I’m studying Art Studio and Mathematics at Gettysburg College, with a minor in Data Science. My interests cover quite a bit of ground, as that combination probably suggests.</p>
+        <p data-reveal-on-load>This website mostly holds my artwork, but there’s more to me than what ends up in the gallery.</p>
+
+        <h2 class="about__heading" data-reveal-on-load>Outside the studio</h2>
+        <p data-reveal-on-load>I love to cook, so I’m giving some of my meals a little space here too. Consider this the other gallery—although these works have generally already been eaten.</p>
+        <p data-reveal-on-load>I also love playing soccer, ping pong, and chess. Two involve chasing a ball; the other lets me sit down.</p>
+        <p data-reveal-on-load>Between making art, studying, cooking, and playing, there’s usually something to keep me occupied. This page is a small introduction to those other parts of my life. I’m glad you’re here.</p>
+
+        <p class="about__links" data-reveal-on-load>
+          <a class="button button--solid" href="gallery">See the work</a>
+          <a class="button" href="contact">Say hello</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="about__body" id="artist-statement" role="tabpanel" aria-labelledby="tab-statement">
+      <h2 class="about__title" id="statement-title" data-reveal-on-load>Artist statement<span class="about__dot">.</span></h2>
 
       <figure class="about__figure" data-reveal-on-load>
         <img class="about__image"
@@ -114,37 +147,10 @@
         <p class="about__links" data-reveal-on-load>
           <a class="button button--solid" href="gallery">See the work</a>
           <a class="button" href="resume">Resume</a>
-          <a class="button" href="#me">More about me</a>
         </p>
       </div>
     </section>
 
-    <section class="about__body about__body--me" id="me" aria-labelledby="me-title">
-      <h2 class="about__title" id="me-title" data-reveal-on-load>Hi, I’m Nafis<span class="about__dot">.</span></h2>
-
-      <figure class="about__figure about__figure--photo" data-reveal-on-load>
-        <img class="about__image"
-             src="images/about/london-768.webp"
-             srcset="images/about/london-480.webp 480w, images/about/london-768.webp 768w"
-             sizes="(min-width: 56rem) 40vw, 90vw"
-             width="768" height="874" loading="lazy" alt="Nafis by the Thames at night, with Tower Bridge lit up behind him">
-      </figure>
-
-      <div class="about__text">
-        <p data-reveal-on-load>I’m studying Art Studio and Mathematics at Gettysburg College, with a minor in Data Science. My interests cover quite a bit of ground, as that combination probably suggests.</p>
-        <p data-reveal-on-load>This website mostly holds my artwork, but there’s more to me than what ends up in the gallery.</p>
-
-        <h3 class="about__heading" data-reveal-on-load>Outside the studio</h3>
-        <p data-reveal-on-load>I love to cook, so I’m giving some of my meals a little space here too. Consider this the other gallery—although these works have generally already been eaten.</p>
-        <p data-reveal-on-load>I also love playing soccer, ping pong, and chess. Two involve chasing a ball; the other lets me sit down.</p>
-        <p data-reveal-on-load>Between making art, studying, cooking, and playing, there’s usually something to keep me occupied. This page is a small introduction to those other parts of my life. I’m glad you’re here.</p>
-
-        <p class="about__links" data-reveal-on-load>
-          <a class="button button--solid" href="gallery">See the work</a>
-          <a class="button" href="contact">Say hello</a>
-        </p>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">

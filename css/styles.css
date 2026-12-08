@@ -3347,10 +3347,75 @@ html {
 }
 
 /* The second half of About: the person, after the statement. */
-.about__body--me {
+/* Both parts show one after the other until the script adds the switch (.has-tabs). */
+.about__body + .about__body {
   margin-top: clamp(4rem, 10vw, 8rem);
   padding-top: clamp(3rem, 7vw, 5rem);
   border-top: 1px solid var(--rule);
+}
+
+.has-tabs .about__body + .about__body {
+  margin-top: 0;
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+  border-top: 0;
+}
+
+.has-tabs .about__body[hidden] {
+  display: none;
+}
+
+/* The switch between "About me" and the artist statement: two pill buttons at the top. */
+.about__switch {
+  display: none;
+  gap: 0.5rem;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.has-tabs .about__switch {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.about__tab {
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.about__tab[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.about__tab:not([aria-selected='true']):hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.about__tab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.has-tabs .about__body {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* The opening line starts with "I’m", which a display initial would split. */
+.about__lead--plain::first-letter {
+  float: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .about__figure--photo .about__image {

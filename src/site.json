@@ -44,6 +44,7 @@
     {"file": "demo-video"},
     {"file": "film-player"},
     {"file": "hide-visits"},
+    {"file": "about-tabs"},
     {"file": "project-page", "requires": ["works-utils", "demo-video"]},
     {"file": "painted-text", "requires": ["works-utils", "works-photography", "photo-brightness"]},
     {"file": "site-config"},
@@ -84,7 +85,7 @@
   ],
   "redirects": [
     {"from": "work.html", "to": "gallery"},
-    {"from": "artist-statement.html", "to": "about"}
+    {"from": "artist-statement.html", "to": "about#artist-statement"}
   ],
   "copyrightYear": 2026
 }
