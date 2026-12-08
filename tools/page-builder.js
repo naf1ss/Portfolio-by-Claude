@@ -185,7 +185,7 @@ function renderFooter(template, site, contactLinks) {
   const email = contactLinks.find((link) => link.label === 'Email');
   return fillTemplate(template.replace(/\n$/, ''), {
     helloHref: escapeAttribute(email ? email.href : 'contact'),
-    exploreLinks: renderLinkItems([...site.nav, ...(site.footerLinks || [])]),
+    exploreLinks: renderLinkItems(site.nav),
     elsewhere: renderElsewhere(contactLinks),
     year: String(site.copyrightYear),
   });

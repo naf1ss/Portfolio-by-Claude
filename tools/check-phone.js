@@ -54,7 +54,6 @@ const PAGES = [
   { url: 'project-planet-walk' },
   { url: 'film' },
   { url: 'about' },
-  { url: 'artist-statement' },
   { url: 'resume' },
   { url: 'contact' },
 ];

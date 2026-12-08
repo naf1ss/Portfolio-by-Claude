@@ -8,8 +8,7 @@
 - [Series](https://nuancesbynafis.com/series): Bodies of work built around one idea.
 - [Interdisciplinary projects](https://nuancesbynafis.com/projects): Case studies, from the question to the result.
 - [Film](https://nuancesbynafis.com/film): Are You From Around Here?, a short documentary about belonging in Gettysburg.
-- [About](https://nuancesbynafis.com/about): Who I am, and what I do outside the studio.
-- [Artist statement](https://nuancesbynafis.com/artist-statement)
+- [About](https://nuancesbynafis.com/about): Artist statement, then who I am and what I do outside the studio.
 - [Resume](https://nuancesbynafis.com/resume)
 - [Contact](https://nuancesbynafis.com/contact)
 

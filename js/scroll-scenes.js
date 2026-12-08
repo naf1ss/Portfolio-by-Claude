@@ -555,8 +555,7 @@
       gallery: { label: 'Series', href: 'series' },
       series: { label: 'Interdisciplinary projects', href: 'projects' },
       projects: { label: 'About', href: 'about' },
-      about: { label: 'Artist statement', href: 'artist-statement' },
-      'artist-statement': { label: 'Resume', href: 'resume' },
+      about: { label: 'Resume', href: 'resume' },
       resume: { label: 'Contact', href: 'contact' },
       contact: { label: 'Home', href: './' },
     };
