@@ -256,6 +256,7 @@ function llms(site, { projects, series }) {
     link('Series', 'series', 'Bodies of work built around one idea.'),
     link('Interdisciplinary projects', 'projects', 'Case studies, from the question to the result.'),
     link('Film', 'film', 'Are You From Around Here?, a short documentary about belonging in Gettysburg.'),
+    link('About', 'about', 'Who I am, and what I do outside the studio.'),
     link('Artist statement', 'artist-statement'),
     link('Resume', 'resume'),
     link('Contact', 'contact'),

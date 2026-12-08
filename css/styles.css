@@ -3346,6 +3346,36 @@ html {
   line-height: 0.78;
 }
 
+/* The text-only About: one wide column, with a small heading before the part outside the studio. */
+.about--text .about__body {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'title' 'text';
+  grid-template-rows: auto;
+}
+
+.about--text .about__text {
+  max-width: 38rem;
+}
+
+/* The lead opens with "I’m", which a display initial would split. */
+.about--text .about__lead::first-letter {
+  float: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.about__heading {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
 /* One sentence from the statement, pulled out as a break between its halves. */
 .about__pull {
   margin-block: 2rem;
