@@ -1,7 +1,7 @@
 ---
 title: About — Md Nafisul Hasan Sami
 description: About Md Nafisul Hasan Sami, a multidisciplinary artist studying Art Studio and Mathematics, with a minor in Data Science, at Gettysburg College, and what he does outside the studio.
-scripts: contact-utils, site-config, about
+scripts: contact-utils, site-config, quest-utils, about
 ---
   <main id="main" class="wrap about">
     <div class="about__body">
@@ -25,87 +25,128 @@ scripts: contact-utils, site-config, about
       </div>
     </div>
 
-    <section class="wall" aria-labelledby="wall-heading">
-      <header class="wall__head" data-reveal-on-load>
-        <h2 class="wall__title" id="wall-heading">The other gallery</h2>
-        <p class="wall__intro">I love to cook, so some of my meals get a little space here too. These works have generally already been eaten.</p>
+    <section class="quest" data-quest aria-labelledby="quest-title">
+      <div class="quest__hud" aria-hidden="true">
+        <div class="quest__hud-box">
+          <span data-hud-label>Level 1 / 4</span>
+          <span class="quest__pips"><span class="quest__pip"></span><span class="quest__pip"></span><span class="quest__pip"></span><span class="quest__pip"></span></span>
+        </div>
+      </div>
+
+      <svg class="quest__track" aria-hidden="true" focusable="false"><path class="quest__road"/><path class="quest__trail"/></svg>
+      <span class="quest__player" aria-hidden="true"></span>
+
+      <header class="quest__start">
+        <p class="eyebrow">Outside the studio</p>
+        <h2 class="quest__title" id="quest-title">Press start<span class="about__dot">.</span></h2>
+        <p class="quest__intro">Four levels of the rest of my life. Scroll to play.</p>
+        <span class="quest__node quest__node--start" data-start-node aria-hidden="true"></span>
       </header>
 
-      <div class="wall__pieces" data-reveal-group>
-        <figure class="piece piece--food-1">
-          <img class="piece__image" src="images/about/placeholder-food-1.jpg" width="1100" height="734" loading="lazy" alt="Placeholder photo of a plated meal">
-          <figcaption class="piece__label">
-            <span class="piece__title">Dish name</span>
-            <span class="piece__meta">Ingredients, listed like a medium · 2026</span>
-            <span class="piece__note">One line about making it. Placeholder photo and text.</span>
-          </figcaption>
-        </figure>
+      <article class="level level--kitchen" data-level aria-labelledby="level-1">
+        <span class="quest__node" data-node aria-hidden="true"></span>
+        <header class="level__head">
+          <p class="level__number">Level 01</p>
+          <h3 class="level__title" id="level-1">The kitchen</h3>
+          <p class="level__status" data-status>Locked</p>
+        </header>
+        <p class="level__brief">I love to cook, so my meals get a little space here too. These works have generally already been eaten.</p>
+        <div class="collect">
+          <figure class="collectible" style="--i: 0">
+            <img src="images/about/placeholder-food-1.jpg" width="1100" height="734" loading="lazy" alt="Placeholder photo of a plated meal">
+            <figcaption><strong>Dish name</strong><span>Ingredients, like a medium · placeholder</span></figcaption>
+          </figure>
+          <figure class="collectible" style="--i: 1">
+            <img src="images/about/placeholder-food-2.jpg" width="1100" height="733" loading="lazy" alt="Placeholder photo of three plated dishes from above">
+            <figcaption><strong>Another dish</strong><span>Leftovers: none · placeholder</span></figcaption>
+          </figure>
+          <figure class="collectible" style="--i: 2">
+            <img src="images/about/placeholder-food-3.jpg" width="1100" height="1650" loading="lazy" alt="Placeholder photo of a salad and orange juice">
+            <figcaption><strong>A third dish</strong><span>Ingredients · placeholder</span></figcaption>
+          </figure>
+        </div>
+        <p class="level__score">Dishes collected <span class="level__tally"><span data-count-to="3">3</span> / 3</span></p>
+      </article>
 
-        <aside class="piece piece--chess" data-chess-card hidden>
-          <p class="piece__title">Chess</p>
-          <p class="piece__count"><span data-chess-days></span></p>
-          <p class="piece__meta">days in a row on Chess.com</p>
-        </aside>
+      <article class="level level--pitch level--right" data-level aria-labelledby="level-2">
+        <span class="quest__node" data-node aria-hidden="true"></span>
+        <header class="level__head">
+          <p class="level__number">Level 02</p>
+          <h3 class="level__title" id="level-2">The pitch</h3>
+          <p class="level__status" data-status>Locked</p>
+        </header>
+        <p class="level__brief">Soccer and ping pong: anything with a ball I can chase. Placeholder: a line about how you play.</p>
+        <div class="pitch">
+          <figure class="pitch__photo">
+            <img src="images/about/placeholder-play-1.jpg" width="1100" height="1422" loading="lazy" alt="Placeholder photo of a soccer player mid-kick">
+          </figure>
+          <svg class="pitch__ball" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#000" stroke-width="2"/>
+            <path d="M20 12.5l7 5.1-2.7 8.2h-8.6l-2.7-8.2z" fill="#000"/>
+            <path d="M20 12.5V3M27 17.6l9-2.9M24.3 25.8l5.6 7.7M15.7 25.8l-5.6 7.7M13 17.6l-9-2.9" stroke="#000" stroke-width="2"/>
+          </svg>
+        </div>
+      </article>
 
-        <figure class="piece piece--play">
-          <img class="piece__image" src="images/about/placeholder-play-1.jpg" width="1100" height="1422" loading="lazy" alt="Placeholder photo of a soccer player mid-kick">
-          <figcaption class="piece__label">
-            <span class="piece__title">Soccer</span>
-            <span class="piece__meta">Pitch, weekends</span>
-            <span class="piece__note">Placeholder: a line about how you play.</span>
-          </figcaption>
-        </figure>
+      <article class="level level--chess" data-level aria-labelledby="level-3">
+        <span class="quest__node" data-node aria-hidden="true"></span>
+        <header class="level__head">
+          <p class="level__number">Level 03</p>
+          <h3 class="level__title" id="level-3">The chessboard</h3>
+          <p class="level__status" data-status>Locked</p>
+        </header>
+        <p class="level__brief">Where I get to sit down. I play every day.</p>
+        <div class="chess">
+          <div class="board" data-board aria-hidden="true"></div>
+          <p class="chess__streak" data-chess-streak hidden>
+            <span class="chess__days" data-count-to="0">0</span>
+            <span class="chess__label">days in a row on Chess.com</span>
+          </p>
+        </div>
+      </article>
 
-        <figure class="piece piece--travel-1">
-          <img class="piece__image" src="images/about/placeholder-travel-1.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of green hills at dusk">
-          <figcaption class="piece__label">
-            <span class="piece__title">A place I’ve been</span>
-            <span class="piece__meta">Where, and when</span>
-            <span class="piece__note">Placeholder: the memory you still bring up.</span>
-          </figcaption>
-        </figure>
+      <article class="level level--places level--right" data-level aria-labelledby="level-4">
+        <span class="quest__node" data-node aria-hidden="true"></span>
+        <header class="level__head">
+          <p class="level__number">Level 04</p>
+          <h3 class="level__title" id="level-4">Places</h3>
+          <p class="level__status" data-status>Locked</p>
+        </header>
+        <p class="level__brief">Placeholder: the trip you still bring up.</p>
+        <div class="places">
+          <figure class="place" style="--i: 0">
+            <img src="images/about/placeholder-travel-1.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of green hills at dusk">
+            <span class="place__pin" aria-hidden="true"></span>
+            <figcaption>Where, and when · placeholder</figcaption>
+          </figure>
+          <figure class="place" style="--i: 1">
+            <img src="images/about/placeholder-travel-2.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of a beach at sunset">
+            <span class="place__pin" aria-hidden="true"></span>
+            <figcaption>Where, and when · placeholder</figcaption>
+          </figure>
+        </div>
+      </article>
 
-        <section class="piece piece--facts" aria-labelledby="facts-title">
-          <h3 class="piece__title" id="facts-title">A few true things</h3>
-          <ol class="facts">
-            <li>I study Art Studio and Mathematics, with a minor in Data Science.</li>
-            <li>Placeholder: a true thing about you.</li>
-            <li>Placeholder: a dish you keep getting wrong.</li>
-            <li>Placeholder: what you’ll lose at but still play.</li>
-          </ol>
-        </section>
-
-        <figure class="piece piece--food-2">
-          <img class="piece__image" src="images/about/placeholder-food-2.jpg" width="1100" height="733" loading="lazy" alt="Placeholder photo of three plated dishes from above">
-          <figcaption class="piece__label">
-            <span class="piece__title">Another dish</span>
-            <span class="piece__meta">Ingredients · 2026</span>
-            <span class="piece__note">Placeholder. Leftovers: none.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="piece piece--food-3">
-          <img class="piece__image" src="images/about/placeholder-food-3.jpg" width="1100" height="1650" loading="lazy" alt="Placeholder photo of a salad and orange juice">
-          <figcaption class="piece__label">
-            <span class="piece__title">A third dish</span>
-            <span class="piece__meta">Ingredients · 2026</span>
-            <span class="piece__note">Placeholder.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="piece piece--travel-2">
-          <img class="piece__image" src="images/about/placeholder-travel-2.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of a beach at sunset">
-          <figcaption class="piece__label">
-            <span class="piece__title">Somewhere else</span>
-            <span class="piece__meta">Where, and when</span>
-            <span class="piece__note">Placeholder.</span>
-          </figcaption>
-        </figure>
-      </div>
+      <footer class="level quest__end" data-level data-final aria-labelledby="quest-end">
+        <span class="quest__node" data-node aria-hidden="true"></span>
+        <div class="quest__burst" aria-hidden="true">
+          <span style="--a: 0deg"></span><span style="--a: 30deg"></span><span style="--a: 60deg"></span><span style="--a: 90deg"></span>
+          <span style="--a: 120deg"></span><span style="--a: 150deg"></span><span style="--a: 180deg"></span><span style="--a: 210deg"></span>
+          <span style="--a: 240deg"></span><span style="--a: 270deg"></span><span style="--a: 300deg"></span><span style="--a: 330deg"></span>
+        </div>
+        <p class="level__number">All levels cleared</p>
+        <h3 class="quest__complete" id="quest-end">Game complete<span class="about__dot">.</span></h3>
+        <h4 class="eyebrow">Achievements</h4>
+        <ul class="achievements">
+          <li style="--i: 0"><span class="achievement__badge" aria-hidden="true"></span>Art Studio and Mathematics, with a minor in Data Science</li>
+          <li style="--i: 1"><span class="achievement__badge" aria-hidden="true"></span>Placeholder: a true thing about you</li>
+          <li style="--i: 2"><span class="achievement__badge" aria-hidden="true"></span>Placeholder: a dish you keep getting wrong</li>
+          <li style="--i: 3"><span class="achievement__badge" aria-hidden="true"></span>Placeholder: what you’ll lose at but still play</li>
+        </ul>
+        <p class="about__links">
+          <a class="button button--solid" href="artist-statement">Continue to the artist statement</a>
+          <a class="button" href="contact">Say hello</a>
+        </p>
+      </footer>
     </section>
-
-    <p class="about__links about__links--end" data-reveal-on-load>
-      <a class="button button--solid" href="artist-statement">Read the artist statement</a>
-      <a class="button" href="contact">Say hello</a>
-    </p>
   </main>

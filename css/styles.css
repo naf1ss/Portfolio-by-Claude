@@ -3355,19 +3355,212 @@ html {
   line-height: inherit;
 }
 
-/* ---------- About: the other gallery ----------
-   Meals, places and games hung like a small exhibition: each piece has a wall label, and the pieces sit at
-   different sizes and heights rather than in rows. */
-.wall {
-  margin-top: clamp(4rem, 9vw, 8rem);
+/* ---------- About: the level map (js/about.js) ----------
+   The accent dot is the player. It rides a track down through four levels as the page scrolls; each level it
+   reaches is cleared and plays its own entrance. Hidden states apply only once the script has started
+   (.is-quest-ready) and only to levels not yet cleared, so without the script everything is simply shown. */
+.quest {
+  position: relative;
+  margin-top: clamp(5rem, 11vw, 9rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
 }
 
-.wall__head {
-  max-width: 40rem;
-  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+.quest__track,
+.quest__player,
+.quest__hud,
+.quest__node,
+.quest__burst {
+  display: none;
 }
 
-.wall__title {
+.is-quest-ready .quest__track,
+.is-quest-ready .quest__node,
+.is-quest-ready .quest__burst {
+  display: block;
+}
+
+.quest__track {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.quest__road,
+.quest__trail {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.quest__road {
+  stroke: var(--rule);
+  stroke-dasharray: 2 9;
+}
+
+.quest__trail {
+  stroke: var(--accent);
+}
+
+/* The player: the site's accent dot. It swells for a moment whenever it clears a level. */
+.is-quest-ready .quest__player {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent);
+  pointer-events: none;
+}
+
+.quest__player.is-scoring {
+  animation: player-score 0.6s var(--ease-out);
+}
+
+@keyframes player-score {
+  40% { scale: 1.9; box-shadow: 0 0 0 16px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* Each level's node on the track: hollow until cleared. */
+.quest__node {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease);
+}
+
+.quest__node--start {
+  top: auto;
+  bottom: -2.5rem;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.is-cleared > .quest__node {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* The HUD: level and progress, held at the top of the screen while the map is in view. */
+.is-quest-ready .quest__hud {
+  display: flex;
+  position: sticky;
+  top: 1rem;
+  z-index: 3;
+  height: 0;
+  justify-content: flex-end;
+}
+
+.quest__hud-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: max-content;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  translate: 0 -0.5rem;
+  transition: opacity 0.4s var(--ease), translate 0.4s var(--ease-out);
+}
+
+.is-playing .quest__hud-box {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.quest__pips {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.quest__pip {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.quest__pip.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* Start screen */
+.quest__start {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.quest__title,
+.quest__complete {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.quest__intro {
+  margin-top: 1rem;
+  font-family: var(--font-prose);
+  font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.4rem);
+  font-weight: 500;
+}
+
+/* Levels: alternating sides on wide screens, so the track winds. */
+.level {
+  position: relative;
+  width: min(100%, 46rem);
+  margin-top: clamp(6rem, 13vw, 10rem);
+  padding-left: 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .level--right {
+    margin-left: auto;
+  }
+}
+
+.level__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.level__number {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.level__title {
   font-family: var(--font-display);
   font-size: var(--step-3);
   font-weight: 500;
@@ -3375,7 +3568,37 @@ html {
   line-height: 1;
 }
 
-.wall__intro {
+.level__status {
+  display: none;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--font-text);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.is-quest-ready .level__status {
+  display: inline-block;
+}
+
+.level.is-cleared .level__status {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-ink);
+  animation: status-stamp 0.45s var(--ease-out);
+}
+
+@keyframes status-stamp {
+  from { scale: 1.6; opacity: 0; }
+}
+
+.level__brief {
+  max-width: 34rem;
   margin-top: 1rem;
   font-family: var(--font-prose);
   font-size: clamp(1.2rem, 1.1rem + 0.35vw, 1.4rem);
@@ -3383,134 +3606,424 @@ html {
   line-height: 1.45;
 }
 
-.wall__pieces {
+.level__score {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.level__tally {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A level's content waits, dimmed, until the player arrives. */
+.is-quest-ready .level:not(.is-cleared) :is(.level__brief, .collect, .pitch, .chess, .places, .level__score, .achievements, .about__links, .quest__complete) {
+  opacity: 0.12;
+  filter: blur(3px);
+}
+
+.level :is(.level__brief, .level__score) {
+  transition: opacity 0.6s var(--ease), filter 0.6s var(--ease);
+}
+
+/* Level 1: dishes pop in like collectibles, each with a +1. */
+.collect {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 2vw, 1.25rem);
+  margin-top: 1.5rem;
 }
 
-.piece {
+.collectible {
+  position: relative;
   margin: 0;
-  min-width: 0;
 }
 
-.piece__image {
+.collectible img {
   display: block;
   width: 100%;
-  height: auto;
-  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.5rem;
 }
 
-@media (hover: hover) {
-  .piece:hover .piece__image {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.45);
-  }
-}
-
-/* The wall label: title, then medium and year, then a note, set apart by size and style, not colour. */
-.piece__label {
+.collectible figcaption {
   display: grid;
-  gap: 0.2rem;
-  margin-top: 0.75rem;
+  gap: 0.15rem;
+  margin-top: 0.6rem;
   font-family: var(--font-text);
   font-size: var(--step--1);
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
-.piece__title {
+.collectible strong {
   font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
 }
 
-.piece__meta {
+.collectible span {
   font-style: italic;
 }
 
-.piece__note {
-  font-family: var(--font-prose);
-  font-size: 1.15rem;
-  font-weight: 500;
+.collectible::after {
+  content: '+1';
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-ink);
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0;
 }
 
-/* Pieces without a photograph are labels in their own right. */
-.piece--chess,
-.piece--facts {
-  padding: clamp(1.25rem, 3vw, 2rem);
+.is-cleared .collectible {
+  animation: collect-pop 0.7s calc(var(--i) * 0.14s + 0.1s) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.is-cleared .collectible::after {
+  animation: plus-one 1.1s calc(var(--i) * 0.14s + 0.35s) var(--ease-out) backwards;
+}
+
+@keyframes collect-pop {
+  from { opacity: 0; scale: 0.6; translate: 0 2rem; rotate: -4deg; }
+}
+
+@keyframes plus-one {
+  0% { opacity: 0; translate: 0 0.5rem; }
+  25% { opacity: 1; translate: 0 0; }
+  75% { opacity: 1; translate: 0 -0.4rem; }
+  100% { opacity: 0; translate: 0 -1.2rem; }
+}
+
+/* Level 2: a ball rolls in and the photo is kicked into place. */
+.pitch {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.pitch__photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.pitch__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.pitch__ball {
+  position: absolute;
+  bottom: -1.1rem;
+  left: 1.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.35));
+}
+
+.is-cleared .pitch__ball {
+  animation: ball-roll 1.3s var(--ease-out) backwards;
+}
+
+.is-cleared .pitch__photo img {
+  animation: photo-kick 0.9s 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+}
+
+@keyframes ball-roll {
+  0% { translate: min(40rem, 70vw) -3rem; rotate: 0deg; }
+  45% { translate: 40% 0; }
+  65% { translate: 4% -0.8rem; }
+  100% { translate: 0 0; rotate: -900deg; }
+}
+
+@keyframes photo-kick {
+  from { scale: 1.25; translate: 8% 0; opacity: 0; }
+}
+
+/* Level 3: the board turns over square by square, then the streak counts up. */
+.chess {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(100%, 16rem);
+  aspect-ratio: 1;
   border: 1px solid var(--rule);
+  perspective: 40rem;
 }
 
-.piece--chess .piece__title,
-.piece--facts .piece__title {
+.board__square {
+  position: relative;
+  background: var(--paper);
+}
+
+.board__square.is-dark {
+  background: color-mix(in srgb, var(--ink) 16%, var(--paper));
+}
+
+.board__square.has-knight::after {
+  content: '♞';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.is-cleared .board__square {
+  animation: square-flip 0.5s calc(var(--i) * 0.045s) var(--ease-out) backwards;
+}
+
+.is-cleared .board__square.has-knight::after {
+  animation: knight-hop 0.7s 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes square-flip {
+  from { transform: rotateX(90deg); opacity: 0; }
+}
+
+@keyframes knight-hop {
+  from { translate: -200% 200%; scale: 0.4; opacity: 0; }
+}
+
+.chess__streak {
+  display: grid;
   margin: 0;
 }
 
-.piece__count {
-  margin: 0.25rem 0;
+.chess__days {
+  color: var(--accent);
   font-family: var(--font-display);
   font-size: var(--step-4);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1;
-  font-variant-numeric: lining-nums;
-  color: var(--accent);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-.facts {
-  margin: 1rem 0 0;
-  padding-left: 1.4em;
-  font-family: var(--font-prose);
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.facts li + li {
-  margin-top: 0.6em;
-}
-
-.facts li::marker {
+.chess__label {
   font-family: var(--font-text);
-  font-size: 0.75em;
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.about__links--end {
+/* Level 4: pins drop onto the places. */
+.places {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin-top: 1.5rem;
+}
+
+.place {
+  position: relative;
+  margin: 0;
+}
+
+.place img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.place figcaption {
+  margin-top: 0.5rem;
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.place__pin {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50% 50% 50% 0;
+  background: var(--accent);
+  rotate: -45deg;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.place__pin::after {
+  content: '';
+  position: absolute;
+  inset: 0.45rem;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.is-cleared .place {
+  animation: place-rise 0.7s calc(var(--i) * 0.15s) var(--ease-out) backwards;
+}
+
+.is-cleared .place__pin {
+  animation: pin-drop 0.8s calc(var(--i) * 0.2s + 0.45s) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes place-rise {
+  from { opacity: 0; translate: 0 2rem; }
+}
+
+@keyframes pin-drop {
+  from { translate: 0 -4rem; opacity: 0; }
+}
+
+/* The end: game complete, a burst of dots and the achievements. */
+.quest__end {
+  margin-top: clamp(7rem, 15vw, 12rem);
+}
+
+.quest__end .eyebrow {
+  margin-top: 2rem;
+}
+
+.quest__burst {
+  position: absolute;
+  top: 4.5rem;
+  left: 6rem;
+  pointer-events: none;
+}
+
+.quest__burst span {
+  position: absolute;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+.is-cleared .quest__burst span {
+  animation: burst 1.1s 0.15s var(--ease-out);
+}
+
+@keyframes burst {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(9rem) scale(0.3); }
+}
+
+.is-cleared .quest__complete {
+  animation: complete-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes complete-in {
+  from { opacity: 0; scale: 0.7; }
+}
+
+.achievements {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-prose);
+  font-size: clamp(1.15rem, 1.05rem + 0.3vw, 1.3rem);
+  font-weight: 500;
+}
+
+.achievements li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.achievement__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.achievement__badge::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.8rem;
+  margin-top: -0.2rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.is-cleared .achievements li {
+  animation: achievement-in 0.6s calc(var(--i) * 0.18s + 0.5s) var(--ease-out) backwards;
+}
+
+@keyframes achievement-in {
+  from { opacity: 0; translate: -1.5rem 0; }
+}
+
+.quest__end .about__links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: clamp(3rem, 7vw, 5rem);
+  margin-top: 2.5rem;
 }
 
-/* Phones: two columns, the wide pieces across both. */
+.level :is(.collect, .pitch, .chess, .places, .achievements, .about__links, .quest__complete) {
+  transition: opacity 0.5s var(--ease), filter 0.5s var(--ease);
+}
+
+/* Phones: one column, the track a straight line down the left. */
 @media (max-width: 39.99rem) {
-  .piece--food-1,
-  .piece--travel-1,
-  .piece--travel-2,
-  .piece--chess,
-  .piece--facts {
+  .collect {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collectible:last-child {
     grid-column: 1 / -1;
   }
-}
 
-/* Wide screens: twelve columns, uneven sizes and heights. */
-@media (min-width: 40rem) {
-  .wall__pieces {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+  .collectible:last-child img {
+    aspect-ratio: 16 / 10;
   }
 
-  .piece--food-1 { grid-column: 1 / span 7; }
-  .piece--chess { grid-column: 9 / span 4; margin-top: 3rem; }
-  .piece--play { grid-column: 1 / span 4; margin-top: 1rem; }
-  .piece--travel-1 { grid-column: 5 / span 8; margin-top: 4rem; }
-  .piece--facts { grid-column: 1 / span 5; }
-  .piece--food-2 { grid-column: 6 / span 7; margin-top: 2rem; }
-  .piece--food-3 { grid-column: 1 / span 4; }
-  .piece--travel-2 { grid-column: 5 / span 8; margin-top: 3rem; }
+  .places {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quest__burst {
+    left: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quest *,
+  .quest *::before,
+  .quest *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* One sentence from the statement, pulled out as a break between its halves. */
