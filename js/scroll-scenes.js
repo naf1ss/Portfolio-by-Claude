@@ -548,15 +548,15 @@
       const projects = window.PORTFOLIO_PROJECTS || [];
       const place = projects.findIndex((project) => project.id === projectId);
       const next = projects[place + 1];
-      return next && U ? { label: next.title, href: U.projectPage(next.id) } : { label: 'Artist statement', href: 'artist-statement' };
+      return next && U ? { label: next.title, href: U.projectPage(next.id) } : { label: 'About', href: 'about' };
     }
     const order = {
       home: { label: 'Gallery', href: 'gallery' },
       gallery: { label: 'Series', href: 'series' },
       series: { label: 'Interdisciplinary projects', href: 'projects' },
-      projects: { label: 'Artist statement', href: 'artist-statement' },
+      projects: { label: 'About', href: 'about' },
+      about: { label: 'Artist statement', href: 'artist-statement' },
       'artist-statement': { label: 'Resume', href: 'resume' },
-      about: { label: 'Resume', href: 'resume' },
       resume: { label: 'Contact', href: 'contact' },
       contact: { label: 'Home', href: './' },
     };

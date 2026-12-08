@@ -37,10 +37,10 @@ test('every project and series has its own page, with its title, address and an 
 
 test('the sitemap lists every public page and leaves out the 404 page and redirects', () => {
   const sitemap = read('sitemap.xml');
-  ['', 'gallery', 'projects', projectPage('planet-walk'), seriesPage('negligible')].forEach((file) => {
+  ['', 'gallery', 'about', 'projects', projectPage('planet-walk'), seriesPage('negligible')].forEach((file) => {
     assert.ok(sitemap.includes(`<loc>https://nuancesbynafis.com/${file}</loc>`), `sitemap: ${file || 'home'} missing`);
   });
-  ['404', 'about', 'work'].forEach((name) => assert.ok(!sitemap.includes(`/${name}<`), `sitemap lists ${name}`));
+  ['404', 'work'].forEach((name) => assert.ok(!sitemap.includes(`/${name}<`), `sitemap lists ${name}`));
   assert.doesNotMatch(sitemap, /\.html/, 'every address is the clean one');
   assert.match(read('robots.txt'), /Sitemap: https:\/\/nuancesbynafis\.com\/sitemap\.xml/);
 });

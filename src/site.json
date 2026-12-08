@@ -2,6 +2,9 @@
   "url": "https://nuancesbynafis.com/",
   "ogImage": "images/og/site.jpg",
   "ogImageAlt": "Paintings by Md Nafisul Hasan Sami, lit on a gallery wall",
+  "footerLinks": [
+    {"label": "Artist statement", "href": "artist-statement"}
+  ],
   "nav": [
     {
       "label": "Gallery",
@@ -19,7 +22,7 @@
     },
     {"label": "Series", "href": "series", "menuLabel": "Series", "childrenFrom": "series"},
     {"label": "Interdisciplinary projects", "page": "Projects", "href": "projects", "menuLabel": "Interdisciplinary projects", "childrenFrom": "projects", "featured": true},
-    {"label": "Artist statement", "href": "artist-statement"},
+    {"label": "About", "href": "about"},
     {"label": "Resume", "href": "resume"},
     {"label": "Contact", "href": "contact"}
   ],
@@ -83,8 +86,7 @@
     "kaushan-script-latin-400-normal.woff2"
   ],
   "redirects": [
-    {"from": "work.html", "to": "gallery"},
-    {"from": "about.html", "to": "artist-statement"}
+    {"from": "work.html", "to": "gallery"}
   ],
   "copyrightYear": 2026
 }
