@@ -1,7 +1,7 @@
 ---
 title: About — Md Nafisul Hasan Sami
 description: About Md Nafisul Hasan Sami, a multidisciplinary artist studying Art Studio and Mathematics, with a minor in Data Science, at Gettysburg College, and what he does outside the studio.
-scripts: contact-utils, site-config, quest-utils, about
+scripts: contact-utils, site-config, quest-utils, mate-utils, mate-puzzle, globe-utils, globe-data, globe, about
 ---
   <main id="main" class="wrap about">
     <div class="about__body">
@@ -88,20 +88,25 @@ scripts: contact-utils, site-config, quest-utils, about
         </div>
       </article>
 
-      <article class="level level--chess" data-level aria-labelledby="level-3">
+      <article class="level level--chess" data-level data-gate aria-labelledby="level-3">
         <span class="quest__node" data-node aria-hidden="true"></span>
         <header class="level__head">
           <p class="level__number">Level 03</p>
           <h3 class="level__title" id="level-3">The chessboard</h3>
           <p class="level__status" data-status>Locked</p>
         </header>
-        <p class="level__brief">Where I get to sit down. I play every day.</p>
-        <div class="chess">
-          <div class="board" data-board aria-hidden="true"></div>
-          <p class="chess__streak" data-chess-streak hidden>
-            <span class="chess__days" data-count-to="0">0</span>
-            <span class="chess__label">days in a row on Chess.com</span>
-          </p>
+        <p class="level__brief">Where I get to sit down. To reach the next level: white to move, checkmate in one.</p>
+        <div class="mate" data-mate>
+          <div class="mate__board" data-mate-board role="group" aria-label="Chess puzzle: white to move and checkmate in one"></div>
+          <div class="mate__side">
+            <p class="mate__message" data-mate-message aria-live="polite">Drag a white piece, or tap it and then a square.</p>
+            <p class="mate__hint" data-mate-hint hidden>Hint: the black king is boxed in by its own pawns.</p>
+            <button class="button mate__skip" type="button" data-mate-skip>I’m too good to play chess right now</button>
+            <p class="chess__streak" data-chess-streak hidden>
+              <span class="chess__days" data-count-to="0">0</span>
+              <span class="chess__label">days in a row on Chess.com</span>
+            </p>
+          </div>
         </div>
       </article>
 
@@ -112,18 +117,10 @@ scripts: contact-utils, site-config, quest-utils, about
           <h3 class="level__title" id="level-4">Places</h3>
           <p class="level__status" data-status>Locked</p>
         </header>
-        <p class="level__brief">Placeholder: the trip you still bring up.</p>
-        <div class="places">
-          <figure class="place" style="--i: 0">
-            <img src="images/about/placeholder-travel-1.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of green hills at dusk">
-            <span class="place__pin" aria-hidden="true"></span>
-            <figcaption>Where, and when · placeholder</figcaption>
-          </figure>
-          <figure class="place" style="--i: 1">
-            <img src="images/about/placeholder-travel-2.jpg" width="1100" height="731" loading="lazy" alt="Placeholder photo of a beach at sunset">
-            <span class="place__pin" aria-hidden="true"></span>
-            <figcaption>Where, and when · placeholder</figcaption>
-          </figure>
+        <p class="level__brief">The places I’ve lived and been, lit up. Drag the globe to turn it.</p>
+        <div class="globe" data-globe>
+          <canvas class="globe__canvas" tabindex="0" role="img" aria-label="A turning globe with the countries I have been to lit up"></canvas>
+          <ul class="globe__places" data-globe-places aria-label="Places"></ul>
         </div>
       </article>
 

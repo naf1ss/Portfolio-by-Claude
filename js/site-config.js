@@ -114,4 +114,11 @@ window.SITE_CONFIG = {
   // The contact page's "Chess.com streak" counts up by itself from the streak's first day (day 1). If the
   // streak ever breaks, put the new first day here; set it to null to hide the line.
   chessStreakSince: '2025-07-19',
+
+  // Countries that light up on the About page's globe. id is the ISO 3166 numeric code (as a string, with its
+  // leading zeros); lat/lon is where its marker sits, and note is one short line shown under the globe.
+  placesVisited: [
+    { name: 'United States', id: '840', lat: 39.83, lon: -77.23, note: 'Gettysburg, for college' },
+    { name: 'Bangladesh', id: '050', lat: 23.81, lon: 90.41, note: 'Dhaka, home' },
+  ],
 };

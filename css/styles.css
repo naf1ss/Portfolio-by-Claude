@@ -3625,7 +3625,7 @@ html {
 }
 
 /* A level's content waits, dimmed, until the player arrives. */
-.is-quest-ready .level:not(.is-cleared) :is(.level__brief, .collect, .pitch, .chess, .places, .level__score, .achievements, .about__links, .quest__complete) {
+.is-quest-ready .level:not(.is-cleared) :is(.level__brief, .collect, .pitch, .mate, .globe, .level__score, .achievements, .about__links, .quest__complete) {
   opacity: 0.12;
   filter: blur(3px);
 }
@@ -3755,69 +3755,178 @@ html {
   from { scale: 1.25; translate: 8% 0; opacity: 0; }
 }
 
-/* Level 3: the board turns over square by square, then the streak counts up. */
-.chess {
+/* Level 3: a mate-in-one puzzle that holds the player until it is solved or skipped (js/mate-puzzle.js). */
+.mate {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  align-items: flex-start;
+  gap: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
   margin-top: 1.5rem;
 }
 
-.board {
+.mate__board {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  width: min(100%, 16rem);
+  width: min(100%, 24rem);
   aspect-ratio: 1;
-  border: 1px solid var(--rule);
-  perspective: 40rem;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  box-shadow: 0 0 0 1px var(--rule), 0 20px 40px -24px rgb(0 0 0 / 0.6);
+  touch-action: none;
+  user-select: none;
 }
 
-.board__square {
+/* Fixed board colours in either theme: a board should look like a board. */
+.mate__square {
   position: relative;
-  background: var(--paper);
-}
-
-.board__square.is-dark {
-  background: color-mix(in srgb, var(--ink) 16%, var(--paper));
-}
-
-.board__square.has-knight::after {
-  content: '♞';
-  position: absolute;
-  inset: 0;
   display: grid;
   place-items: center;
-  color: var(--accent);
-  font-size: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: #ece7dc;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+  container-type: inline-size;
+}
+
+.mate__square.is-dark {
+  background: #8b8170;
+}
+
+/* Coordinates in the corner squares, as on a printed board. */
+.mate__square[data-file]::after,
+.mate__square[data-rank]::before {
+  position: absolute;
+  font-family: var(--font-text);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #5c5446;
+  opacity: 0.8;
+}
+
+.mate__square.is-dark[data-file]::after,
+.mate__square.is-dark[data-rank]::before {
+  color: #ece7dc;
+}
+
+.mate__square[data-file]::after {
+  content: attr(data-file);
+  right: 0.2rem;
+  bottom: 0.1rem;
+}
+
+.mate__square[data-rank]::before {
+  content: attr(data-rank);
+  top: 0.15rem;
+  left: 0.2rem;
+}
+
+.mate__square:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+.mate__square.is-selected,
+.mate__square.is-target {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+.mate__piece {
+  position: relative;
+  z-index: 1;
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'DejaVu Sans', serif;
+  font-size: 78cqi;
   line-height: 1;
+  transition: translate 0.28s var(--ease-out);
 }
 
-.is-cleared .board__square {
-  animation: square-flip 0.5s calc(var(--i) * 0.045s) var(--ease-out) backwards;
+.mate__piece.is-white {
+  color: #fff;
+  -webkit-text-stroke: 1.2px #000;
+  text-shadow: 0 2px 2px rgb(0 0 0 / 0.35);
+  cursor: grab;
 }
 
-.is-cleared .board__square.has-knight::after {
-  animation: knight-hop 0.7s 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+.mate__piece.is-black {
+  color: #111;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.25);
 }
 
-@keyframes square-flip {
-  from { transform: rotateX(90deg); opacity: 0; }
+.mate__piece.is-lifted {
+  opacity: 0.25;
 }
 
-@keyframes knight-hop {
-  from { translate: -200% 200%; scale: 0.4; opacity: 0; }
+/* The copy that follows the pointer while dragging. */
+.mate__piece.is-ghost {
+  position: fixed;
+  z-index: 100;
+  translate: -50% -55%;
+  scale: 1.15;
+  pointer-events: none;
+  cursor: grabbing;
+  transition: none;
+}
+
+/* Checkmate: the black king tips over. */
+.mate__square.is-mated .mate__piece {
+  animation: king-falls 0.9s 0.2s cubic-bezier(0.5, 0, 0.3, 1.4) forwards;
+}
+
+.mate__square.is-mated {
+  background: color-mix(in srgb, var(--accent) 55%, #8b8170);
+  transition: background-color 0.4s var(--ease);
+}
+
+@keyframes king-falls {
+  to { rotate: 90deg; translate: 8% 18%; }
+}
+
+.mate__side {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.mate__message {
+  margin: 0;
+  font-family: var(--font-prose);
+  font-size: clamp(1.15rem, 1.05rem + 0.3vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.mate__message[data-tone='win'] {
+  color: var(--accent);
+}
+
+.mate__hint {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+  font-style: italic;
+}
+
+.mate.is-solved .mate__hint,
+.mate.is-skipped .mate__hint {
+  display: none;
+}
+
+.mate__skip {
+  font-size: 0.7rem;
 }
 
 .chess__streak {
   display: grid;
-  margin: 0;
+  margin: 0.5rem 0 0;
 }
 
 .chess__days {
   color: var(--accent);
   font-family: var(--font-display);
-  font-size: var(--step-4);
+  font-size: var(--step-3);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -3826,74 +3935,119 @@ html {
 
 .chess__label {
   font-family: var(--font-text);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-/* Level 4: pins drop onto the places. */
-.places {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.25rem);
+.is-cleared .mate__board {
+  animation: board-rise 0.7s var(--ease-out) backwards;
+}
+
+@keyframes board-rise {
+  from { opacity: 0; translate: 0 2rem; rotate: -2deg; }
+}
+
+/* The gate: until it opens, the levels after it say so. */
+.is-gated .level--chess ~ .level .level__status::after {
+  content: ' · checkmate to unlock';
+}
+
+/* Level 4: a dot globe that turns by itself and by hand (js/globe.js). */
+.globe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
   margin-top: 1.5rem;
+  color: var(--ink);
 }
 
-.place {
-  position: relative;
+.globe__canvas {
+  width: min(100%, 26rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.globe.is-dragging .globe__canvas {
+  cursor: grabbing;
+}
+
+.globe__canvas:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.globe__places {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: 0.5rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.place img {
-  display: block;
+.globe__place {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 0.75rem;
+  align-items: center;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule);
   border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), translate 0.3s var(--ease-out);
 }
 
-.place figcaption {
-  margin-top: 0.5rem;
+.globe__place:hover,
+.globe__place:focus-visible {
+  border-color: var(--accent);
+  translate: 0.25rem 0;
+}
+
+.globe__pin {
+  grid-row: span 2;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.globe__name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.globe__note {
   font-family: var(--font-text);
   font-size: var(--step--1);
   font-style: italic;
 }
 
-.place__pin {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50% 50% 50% 0;
-  background: var(--accent);
-  rotate: -45deg;
-  box-shadow: 0 0 0 3px var(--paper);
+.is-cleared .globe__canvas {
+  animation: globe-arrive 1.2s var(--ease-out) backwards;
 }
 
-.place__pin::after {
-  content: '';
-  position: absolute;
-  inset: 0.45rem;
-  border-radius: 50%;
-  background: var(--paper);
+.is-cleared .globe__places li {
+  animation: place-rise 0.6s calc(0.5s + var(--i, 0) * 0.12s) var(--ease-out) backwards;
 }
 
-.is-cleared .place {
-  animation: place-rise 0.7s calc(var(--i) * 0.15s) var(--ease-out) backwards;
-}
-
-.is-cleared .place__pin {
-  animation: pin-drop 0.8s calc(var(--i) * 0.2s + 0.45s) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+@keyframes globe-arrive {
+  from { opacity: 0; scale: 0.6; rotate: -30deg; }
 }
 
 @keyframes place-rise {
-  from { opacity: 0; translate: 0 2rem; }
-}
-
-@keyframes pin-drop {
-  from { translate: 0 -4rem; opacity: 0; }
+  from { opacity: 0; translate: 0 1.5rem; }
 }
 
 /* The end: game complete, a burst of dots and the achievements. */
@@ -3990,7 +4144,7 @@ html {
   margin-top: 2.5rem;
 }
 
-.level :is(.collect, .pitch, .chess, .places, .achievements, .about__links, .quest__complete) {
+.level :is(.collect, .pitch, .mate, .globe, .achievements, .about__links, .quest__complete) {
   transition: opacity 0.5s var(--ease), filter 0.5s var(--ease);
 }
 
@@ -4006,10 +4160,6 @@ html {
 
   .collectible:last-child img {
     aspect-ratio: 16 / 10;
-  }
-
-  .places {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .quest__burst {

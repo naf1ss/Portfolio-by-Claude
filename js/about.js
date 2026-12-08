@@ -1,7 +1,8 @@
 /**
  * The About page as a level map. The accent dot is the player: it rides a track down through the levels as the
- * page scrolls, and each level it reaches is cleared and plays its own entrance (dishes collected, a ball rolled
- * in, a chessboard turned over, pins dropped). Levels stay cleared when scrolling back up.
+ * page scrolls, and each level it reaches is cleared and plays its own entrance. A level marked data-gate (the
+ * chess puzzle) holds the player at its node until it is unlocked ('quest:unlock'), so the levels after it stay
+ * locked. Levels stay cleared when scrolling back up.
  * Without JavaScript, or with reduced motion, every level is simply shown.
  */
 (function () {
@@ -14,7 +15,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     fillStreak();
-    buildBoards();
     startQuest();
   });
 
@@ -28,22 +28,6 @@
     number.dataset.countTo = String(days);
     number.textContent = days.toLocaleString('en-US');
     row.hidden = false;
-  }
-
-  /** An 8 x 8 board; each square's --i sets when it turns over, so the board flips in a diagonal wave. */
-  function buildBoards() {
-    document.querySelectorAll('[data-board]').forEach((board) => {
-      const squares = Array.from({ length: 64 }, (_, index) => {
-        const row = Math.floor(index / 8);
-        const column = index % 8;
-        const square = document.createElement('span');
-        square.className = `board__square${(row + column) % 2 ? ' is-dark' : ''}`;
-        square.style.setProperty('--i', String(row + column));
-        return square;
-      });
-      squares[2 * 8 + 5].classList.add('has-knight'); // a knight on f6
-      board.append(...squares);
-    });
   }
 
   function countUp(element) {
@@ -92,8 +76,22 @@
     let total = 0;
     let reached = 0;
     let frame = 0;
+    const gates = levels.filter((level) => level.hasAttribute('data-gate'));
 
     quest.classList.add('is-quest-ready');
+
+    /** How far the player may go: up to the node of the first gate still shut. */
+    function limit() {
+      const shut = gates.find((gate) => !gate.classList.contains('is-unlocked'));
+      return shut ? nodeLengths[levels.indexOf(shut)] : total;
+    }
+
+    quest.addEventListener('quest:unlock', (event) => {
+      event.target.classList.add('is-unlocked');
+      quest.classList.toggle('is-gated', gates.some((gate) => !gate.classList.contains('is-unlocked')));
+      update();
+    });
+    quest.classList.toggle('is-gated', gates.length > 0);
 
     function centreOf(element) {
       const area = quest.getBoundingClientRect();
@@ -144,7 +142,7 @@
     function update() {
       frame = 0;
       const line = window.innerHeight * PLAYER_LINE - quest.getBoundingClientRect().top;
-      const travelled = reduceMotion ? total : lengthAtY(samples, line);
+      const travelled = Math.min(limit(), reduceMotion ? total : lengthAtY(samples, line));
       const point = road.getPointAtLength(travelled);
       player.style.translate = `${point.x.toFixed(1)}px ${point.y.toFixed(1)}px`;
       trail.style.strokeDashoffset = String(total - travelled);
