@@ -621,6 +621,7 @@
       picture.sizes = '(min-width: 60rem) 28vw, 48vw';
       picture.width = work.w;
       picture.height = work.h;
+      picture.dataset.zoomSrc = U.largestUrl(work); // full-size file for the hover magnifier
       item.querySelector('a').href = hrefFor(work).href;
       item.querySelector('.tile__title').textContent = plain(title);
       item.querySelector('.tile__meta').textContent = meta;
