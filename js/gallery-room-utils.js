@@ -151,7 +151,7 @@
 
   /** Outer size in inches of everything hung on one stretch of wall. */
   function sectionInches(section, options = {}) {
-    const sizes = section.works.map((work) => framedInches(work, options));
+    const sizes = section.works.map((work) => displayInches(work, options));
     if (sizes.length === 1) return { w: sizes[0].w, h: sizes[0].h };
     const { columns, rows } = groupGrid(section.works);
     if (rows === 1) {
@@ -168,9 +168,36 @@
     };
   }
 
+  // Studies and small panels are shown larger than life so they stay readable on the wall: a work whose longest
+  // side is under this many inches is enlarged, closing this share of the gap to it (12 in shows as 19.2 in,
+  // 9 in as 18.9 in). The label still gives the real size.
+  const SMALL_WORK_FLOOR_IN = 20;
+  const SMALL_WORK_CLOSE_SHARE = 0.9;
+
+  /** How much larger than life a work whose longest side is `longestIn` inches hangs: 1 from the floor up. */
+  function presenceBoost(longestIn) {
+    if (!(longestIn > 0) || longestIn >= SMALL_WORK_FLOOR_IN) return 1;
+    return (longestIn + (SMALL_WORK_FLOOR_IN - longestIn) * SMALL_WORK_CLOSE_SHARE) / longestIn;
+  }
+
+  /** The size a work hangs at on the wall: its framed size, enlarged if it is small (frame and all). */
+  function displayInches(work, options = {}) {
+    const framed = framedInches(work, options);
+    const boost = presenceBoost(Math.max(framed.picture.w, framed.picture.h));
+    if (boost === 1) return framed;
+    const { picture, framing } = framed;
+    return {
+      w: framed.w * boost,
+      h: framed.h * boost,
+      picture: { w: picture.w * boost, h: picture.h * boost },
+      framing: { ...framing, moulding: framing.moulding * boost, inner: framing.inner * boost },
+    };
+  }
+
   /**
    * Pixels per inch for each section. Single works share one scale, so a 24 in panel hangs visibly larger
-   * than a 12 in study; a group may be scaled down further so the whole group still fits its wall.
+   * than a 12 in study (which is itself enlarged, see displayInches); a group may be scaled down
+   * further so the whole group still fits its wall.
    * With `relative: false` (phones, where one shared scale leaves a 12 in canvas a thumbnail) every section
    * is simply as large as its wall allows; the label still gives the real size.
    */
@@ -225,6 +252,8 @@
     hangGroup,
     sectionInches,
     sectionScales,
+    presenceBoost,
+    displayInches,
     hangingOrder,
     sectionIndexOf,
   };

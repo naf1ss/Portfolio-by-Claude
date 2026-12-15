@@ -420,7 +420,7 @@
         frames.style.setProperty('--room-spacing', `${(R.GROUP_SPACING_IN * ppi).toFixed(1)}px`);
 
         frames.querySelectorAll('.room__frame').forEach((frame, j) => {
-          const size = R.framedInches(section.works[j], frameOptions);
+          const size = R.displayInches(section.works[j], frameOptions);
           frame.style.setProperty('--room-moulding', `${Math.max(4, size.framing.moulding * ppi).toFixed(1)}px`);
           frame.style.setProperty('--room-inner', `${Math.max(3, size.framing.inner * ppi).toFixed(1)}px`);
           frame.style.setProperty('--room-pw', `${(size.picture.w * ppi).toFixed(1)}px`);
@@ -432,11 +432,11 @@
         // Each bay's pool of light sits over its own frame: offsets from the centre of the row.
         const pools = segment.querySelectorAll('.room__pool--bay');
         if (pools.length) {
-          const widths = section.works.map((work) => R.framedInches(work, frameOptions).w * ppi);
+          const widths = section.works.map((work) => R.displayInches(work, frameOptions).w * ppi);
           const spacing = R.GROUP_SPACING_IN * ppi;
           let left = -(widths.reduce((sum, w) => sum + w, 0) + spacing * (widths.length - 1)) / 2;
           pools.forEach((pool, j) => {
-            const size = R.framedInches(section.works[j], frameOptions);
+            const size = R.displayInches(section.works[j], frameOptions);
             pool.style.setProperty('--pool-x', `${(left + widths[j] / 2).toFixed(1)}px`);
             pool.style.setProperty('--room-fw', `${(size.w * ppi).toFixed(1)}px`);
             pool.style.setProperty('--room-fh', `${(size.h * ppi).toFixed(1)}px`);

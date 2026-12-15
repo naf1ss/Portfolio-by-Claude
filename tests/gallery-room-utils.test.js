@@ -62,6 +62,24 @@ test('sectionScales shares one scale between single works and shrinks only a gro
   assert.ok(c <= a);
 });
 
+test('presenceBoost enlarges small works toward 20 in, and leaves works of 20 in or more alone', () => {
+  assert.ok(Math.abs(R.presenceBoost(12) * 12 - 19.2) < 1e-9, '12 in shows as 19.2 in');
+  assert.ok(R.presenceBoost(5) > R.presenceBoost(9), 'the smaller the work, the larger the boost');
+  assert.equal(R.presenceBoost(20), 1);
+  assert.equal(R.presenceBoost(48), 1);
+});
+
+test('displayInches enlarges a small work, frame and all, and leaves a large one as framed', () => {
+  const small = work({ dimensions: '12x9 inches', w: 1200, h: 900 });
+  const large = work({ dimensions: '24x24 inches', w: 1000, h: 1000 });
+  const boost = R.presenceBoost(12);
+  const shown = R.displayInches(small);
+  const framed = R.framedInches(small);
+  assert.ok(Math.abs(shown.w - framed.w * boost) < 1e-9 && Math.abs(shown.picture.h - framed.picture.h * boost) < 1e-9);
+  assert.ok(Math.abs(shown.framing.moulding - framed.framing.moulding * boost) < 1e-9);
+  assert.deepEqual(R.displayInches(large), R.framedInches(large));
+});
+
 test('paintings, drawings and prints are shown on the wall; other media are not', () => {
   ['painting', 'drawing', 'print'].forEach((category) => assert.ok(R.isWallCategory(category), category));
   ['digital', 'photography', 'ceramics', 'wall-magazine', 'all'].forEach((category) => assert.ok(!R.isWallCategory(category), category));
@@ -75,7 +93,7 @@ test('a group of mixed sizes hangs in one row on the centre line, the largest wo
   assert.deepEqual(row.map((w) => w.id), ['c', 'b', 'd', 'a'], 'anchor in the middle, next largest beside it');
   assert.deepEqual(R.groupGrid(row), { columns: 4, rows: 1 });
   const size = R.sectionInches({ works: row });
-  const framed = row.map(R.framedInches);
+  const framed = row.map((w) => R.displayInches(w));
   assert.ok(Math.abs(size.w - (framed.reduce((s, f) => s + f.w, 0) + 3 * R.GROUP_SPACING_IN)) < 1e-9);
   assert.equal(size.h, Math.max(...framed.map((f) => f.h)));
   // Two works, or works of one size, keep the series' own order.
