@@ -303,14 +303,15 @@ a:hover {
   transform: translate(-50%, 0);
 }
 
-/* The theme switch: a small white-framed window onto sunlit hills, with sand sheer curtains on a brass rod
-   (js/theme.js draws it). Open for the light theme; drawn for the dark, when the view behind them dims. Its own
-   view-transition name keeps it out of the page's circle reveal, so the curtains are seen moving. */
+/* The theme switch: a hairline ring with one half filled (js/theme.js draws it). Its own view-transition name
+   keeps it out of the page's circle reveal, so the half is seen turning over. */
 .theme-toggle {
   position: relative;
-  display: inline-block;
+  display: grid;
+  place-items: center;
   flex: none;
   width: 2.5rem;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   background: none;
@@ -329,11 +330,10 @@ a:hover {
 }
 
 .theme-toggle--slot {
-  aspect-ratio: 60 / 76; /* the window drawing's own proportions (theme.js) */
   view-transition-name: none;
 }
 
-/* Without scripts there is no window to make room for; on phones it lives in the menu. */
+/* Without scripts there is no switch to make room for; on phones it lives in the menu. */
 html:not(.has-menu) .theme-toggle--slot {
   display: none;
 }
@@ -344,75 +344,51 @@ html:not(.has-menu) .theme-toggle--slot {
   }
 }
 
-.theme-window {
+.theme-icon {
   display: block;
-  width: 100%;
+  width: 1.7rem;
   height: auto;
   overflow: visible;
 }
 
-.theme-window__view {
-  transition: filter 0.9s var(--ease);
-}
-
-.theme-window__curtain {
-  opacity: 0.74; /* sheer: the view shows faintly through */
+.theme-icon__half {
   transform-box: view-box;
-  transform: scaleX(0.24);
-  transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+  transform-origin: 14px 14px;
+  transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.theme-window__curtain--left {
-  transform-origin: 3px 0;
+.theme-icon__dot {
+  fill: var(--accent);
 }
 
-.theme-window__curtain--right {
-  transform-origin: 57px 0;
+.theme-toggle[aria-pressed='true'] .theme-icon__half {
+  transform: rotate(180deg);
 }
 
-.theme-window__ties {
-  transition: opacity 0.4s var(--ease) 0.45s;
+/* It leans a little under the pointer. */
+.theme-toggle:hover .theme-icon__half,
+.theme-toggle:focus-visible .theme-icon__half {
+  transform: rotate(24deg);
 }
 
-.theme-toggle:hover .theme-window__curtain,
-.theme-toggle:focus-visible .theme-window__curtain {
-  transform: scaleX(0.3);
-}
-
-.theme-toggle[aria-pressed='true'] .theme-window__curtain {
-  transform: scaleX(1);
-}
-
-.theme-toggle[aria-pressed='true'] .theme-window__ties {
-  opacity: 0;
-  transition-delay: 0s;
-}
-
-.theme-toggle[aria-pressed='true'] .theme-window__view {
-  filter: brightness(0.4) saturate(0.7);
-}
-
-/* A drawn curtain parts a little under the pointer. */
-.theme-toggle[aria-pressed='true']:hover .theme-window__curtain,
-.theme-toggle[aria-pressed='true']:focus-visible .theme-window__curtain {
-  transform: scaleX(0.88);
+.theme-toggle[aria-pressed='true']:hover .theme-icon__half,
+.theme-toggle[aria-pressed='true']:focus-visible .theme-icon__half {
+  transform: rotate(156deg);
 }
 
 .theme-toggle:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-window__curtain,
-  .theme-window__view,
-  .theme-window__ties {
+  .theme-icon__half {
     transition: none;
   }
 }
 
-/* The window is its own layer in the theme reveal: the live window (curtains moving) shows throughout. */
+/* The switch is its own layer in the theme reveal: the live switch (the half turning) shows throughout. */
 ::view-transition-group(theme-window) {
   animation: none;
 }
@@ -4880,18 +4856,19 @@ body[data-treatment='fog']::after {
 }
 
 body[data-gallery-view='wall'] .medium-capsule {
+  --glass-ink: #fff;
+  --glass-fill: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  --glass-edge: rgb(255 255 255 / 0.22);
+  --glass-pill: rgb(255 255 255 / 0.92);
+  --glass-pill-ink: #111;
+}
+
+:root:not([data-theme='dark']) body[data-gallery-view='wall'] .medium-capsule {
   --glass-ink: #1c1c1c;
   --glass-fill: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.22));
   --glass-edge: rgb(0 0 0 / 0.14);
   --glass-pill: #1c1c1c;
   --glass-pill-ink: #f4f1ec;
-}
-
-/* The featured pill stays ink on the light wall, in either theme. */
-body[data-gallery-view='wall'] .site-nav > ul > li > a.nav-featured {
-  --pill-bg: #000;
-  --pill-fg: #fff;
-  --pill-edge: transparent;
 }
 
 .medium-capsule__track {
@@ -5097,13 +5074,19 @@ body[data-gallery-view='wall'] .site-nav > ul > li > a.nav-featured {
   --room-lights: 1;
 }
 
-/* The gallery wall is a neutral gallery white in both themes, so the paintings are judged against nothing
-   but themselves. (The home page's exhibition room keeps the dark wall above.) */
-.room {
+/* The gallery wall is neutral, so the paintings are judged against nothing but themselves: gallery white in the
+   light theme, charcoal in the dark. (The home page's exhibition room keeps its own wall above.) */
+:root:not([data-theme='dark']) .room {
   --room-wall: #e9e6e0;
   --room-ink: #1c1c1c;
   --room-muted: #5b5851;
   --room-floor-tint: rgb(60 55 45 / 0.18);
+}
+
+:root[data-theme='dark'] .room {
+  --room-wall: #2a2a2a;
+  --room-muted: #b3b0a8;
+  --room-floor-tint: rgb(0 0 0 / 0.45);
 }
 
 .room__view {
@@ -5682,6 +5665,14 @@ body[data-gallery-view='wall'] .site-nav > ul > li > a.nav-featured {
   inset: 0;
   pointer-events: none;
   background:
+    linear-gradient(rgb(0 0 0 / 0.34), transparent 22%),
+    linear-gradient(rgb(255 255 255 / 0.07), transparent 55%),
+    linear-gradient(transparent 60%, rgb(0 0 0 / 0.18)),
+    linear-gradient(var(--room-floor-tint), var(--room-floor-tint));
+}
+
+:root:not([data-theme='dark']) .room__floor-light {
+  background:
     linear-gradient(rgb(0 0 0 / 0.12), transparent 22%),
     linear-gradient(rgb(255 255 255 / 0.07), transparent 55%),
     linear-gradient(transparent 60%, rgb(0 0 0 / 0.18)),
@@ -5723,8 +5714,12 @@ body[data-gallery-view='wall'] .site-nav > ul > li > a.nav-featured {
   bottom: var(--room-floor-h);
   z-index: 2;
   height: clamp(9px, 1.5svh, 15px);
-  background: color-mix(in srgb, var(--room-wall) 82%, #000);
+  background: color-mix(in srgb, var(--room-wall) 55%, #000);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 3px 6px rgb(0 0 0 / 0.28);
+}
+
+:root:not([data-theme='dark']) .room__skirting {
+  background: color-mix(in srgb, var(--room-wall) 82%, #000);
 }
 
 /* Darker corners and a dim ceiling line. */
@@ -5734,9 +5729,16 @@ body[data-gallery-view='wall'] .site-nav > ul > li > a.nav-featured {
   z-index: 3;
   pointer-events: none;
   background:
+    linear-gradient(rgb(0 0 0 / calc(0.12 + 0.24 * var(--room-lights))), transparent 30%),
+    radial-gradient(130% 100% at 50% 45%, transparent 55%, rgb(0 0 0 / calc(0.2 + 0.28 * var(--room-lights))) 100%);
+  transition: background 1.4s ease;
+}
+
+/* On the light wall the dark wall's corners would read as dirt, so the shading is much softer. */
+:root:not([data-theme='dark']) .room__shade {
+  background:
     linear-gradient(rgb(0 0 0 / calc(0.03 + 0.07 * var(--room-lights))), transparent 30%),
     radial-gradient(130% 100% at 50% 45%, transparent 60%, rgb(0 0 0 / calc(0.06 + 0.1 * var(--room-lights))) 100%);
-  transition: background 1.4s ease;
 }
 
 .room__bar {
@@ -6840,6 +6842,10 @@ body[data-gallery-view='wall'] .site-nav > ul > li > a.nav-featured {
 /* The gallery's wall view: the header sits on the wall itself. The room runs to the top of the screen under a
    header with no band of its own; --header-h (js/pages.js) keeps the wall's own controls below it. */
 :root {
+  --wall-ink: #f1ece1;
+}
+
+:root:not([data-theme='dark']) {
   --wall-ink: #1c1c1c;
 }
 
@@ -6952,8 +6958,13 @@ body[data-gallery-view='wall'] .room__segment {
   animation: hint-drift 2.6s ease-in-out 0.7s infinite;
 }
 
-/* On the gallery wall (always light), the note is dark so it stands off the wall. */
+/* On the gallery wall the note stands off it: cream on the dark wall, dark on the light. */
 body[data-gallery-view='wall'] .hint {
+  background: #f1ece1;
+  color: #1d2433;
+}
+
+:root:not([data-theme='dark']) body[data-gallery-view='wall'] .hint {
   background: #1c1c1c;
   color: #f1ece1;
 }
@@ -7004,8 +7015,15 @@ body[data-gallery-view='wall'] .hint {
     transition: clip-path 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s var(--ease), visibility 0s linear 0.5s;
   }
 
-  /* On the gallery's wall the header's letters are dark, so the glass is light. */
+  /* On the dark wall the header's letters are pale, so the glass is dark; on the light wall, the reverse. */
   body[data-gallery-view='wall'] .site-header .site-nav__menu {
+    background: color-mix(in srgb, #0b0e15 72%, transparent);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 26px 50px -30px rgb(0 0 0 / 0.7);
+  }
+
+  :root:not([data-theme='dark']) body[data-gallery-view='wall'] .site-header .site-nav__menu {
     background: color-mix(in srgb, #f4f1ec 80%, transparent);
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.08),
@@ -8586,8 +8604,14 @@ body {
   --light-shadow: rgb(0 0 0 / 0.45);
 }
 
-/* The gallery's wall is light in either theme, so the header takes the light theme's dust and shadows. */
+/* The gallery's wall is dark in the dark theme, and the header's dust and shadows are pale. */
 body[data-gallery-view='wall'] .site-header {
+  --dust-rgb: 236 232 220;
+  --dust-alpha: 0.55;
+}
+
+/* On the light wall the header takes the light theme's dust and shadows. */
+:root:not([data-theme='dark']) body[data-gallery-view='wall'] .site-header {
   --dust-rgb: 70 58 44;
   --dust-alpha: 0.26;
   --light-shadow: rgb(28 28 28 / 0.05);
