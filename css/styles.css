@@ -4880,11 +4880,18 @@ body[data-treatment='fog']::after {
 }
 
 body[data-gallery-view='wall'] .medium-capsule {
-  --glass-ink: #fff;
-  --glass-fill: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
-  --glass-edge: rgb(255 255 255 / 0.22);
-  --glass-pill: rgb(255 255 255 / 0.92);
-  --glass-pill-ink: #111;
+  --glass-ink: #1c1c1c;
+  --glass-fill: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.22));
+  --glass-edge: rgb(0 0 0 / 0.14);
+  --glass-pill: #1c1c1c;
+  --glass-pill-ink: #f4f1ec;
+}
+
+/* The featured pill stays ink on the light wall, in either theme. */
+body[data-gallery-view='wall'] .site-nav > ul > li > a.nav-featured {
+  --pill-bg: #000;
+  --pill-fg: #fff;
+  --pill-edge: transparent;
 }
 
 .medium-capsule__track {
@@ -5088,6 +5095,15 @@ body[data-gallery-view='wall'] .medium-capsule {
 
 .room.is-lit {
   --room-lights: 1;
+}
+
+/* The gallery wall is a neutral gallery white in both themes, so the paintings are judged against nothing
+   but themselves. (The home page's exhibition room keeps the dark wall above.) */
+.room {
+  --room-wall: #e9e6e0;
+  --room-ink: #1c1c1c;
+  --room-muted: #5b5851;
+  --room-floor-tint: rgb(60 55 45 / 0.18);
 }
 
 .room__view {
@@ -5666,7 +5682,7 @@ body[data-gallery-view='wall'] .medium-capsule {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(rgb(0 0 0 / 0.34), transparent 22%),
+    linear-gradient(rgb(0 0 0 / 0.12), transparent 22%),
     linear-gradient(rgb(255 255 255 / 0.07), transparent 55%),
     linear-gradient(transparent 60%, rgb(0 0 0 / 0.18)),
     linear-gradient(var(--room-floor-tint), var(--room-floor-tint));
@@ -5707,7 +5723,7 @@ body[data-gallery-view='wall'] .medium-capsule {
   bottom: var(--room-floor-h);
   z-index: 2;
   height: clamp(9px, 1.5svh, 15px);
-  background: color-mix(in srgb, var(--room-wall) 55%, #000);
+  background: color-mix(in srgb, var(--room-wall) 82%, #000);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 3px 6px rgb(0 0 0 / 0.28);
 }
 
@@ -5718,8 +5734,8 @@ body[data-gallery-view='wall'] .medium-capsule {
   z-index: 3;
   pointer-events: none;
   background:
-    linear-gradient(rgb(0 0 0 / calc(0.12 + 0.24 * var(--room-lights))), transparent 30%),
-    radial-gradient(130% 100% at 50% 45%, transparent 55%, rgb(0 0 0 / calc(0.2 + 0.28 * var(--room-lights))) 100%);
+    linear-gradient(rgb(0 0 0 / calc(0.03 + 0.07 * var(--room-lights))), transparent 30%),
+    radial-gradient(130% 100% at 50% 45%, transparent 60%, rgb(0 0 0 / calc(0.06 + 0.1 * var(--room-lights))) 100%);
   transition: background 1.4s ease;
 }
 
@@ -6824,7 +6840,7 @@ body[data-gallery-view='wall'] .medium-capsule {
 /* The gallery's wall view: the header sits on the wall itself. The room runs to the top of the screen under a
    header with no band of its own; --header-h (js/pages.js) keeps the wall's own controls below it. */
 :root {
-  --wall-ink: #f1ece1;
+  --wall-ink: #1c1c1c;
 }
 
 /* On the wall the header lies over the room and stays with it: the room fills the screen, so there is no long
@@ -6936,10 +6952,10 @@ body[data-gallery-view='wall'] .room__segment {
   animation: hint-drift 2.6s ease-in-out 0.7s infinite;
 }
 
-/* On the gallery wall (always dark), the note is the colour of the wall's labels. */
+/* On the gallery wall (always light), the note is dark so it stands off the wall. */
 body[data-gallery-view='wall'] .hint {
-  background: #f1ece1;
-  color: #1d2433;
+  background: #1c1c1c;
+  color: #f1ece1;
 }
 
 @keyframes hint-drift {
@@ -6988,12 +7004,12 @@ body[data-gallery-view='wall'] .hint {
     transition: clip-path 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s var(--ease), visibility 0s linear 0.5s;
   }
 
-  /* On the gallery's wall the header's letters are pale, so the glass is dark. */
+  /* On the gallery's wall the header's letters are dark, so the glass is light. */
   body[data-gallery-view='wall'] .site-header .site-nav__menu {
-    background: color-mix(in srgb, #0b0e15 72%, transparent);
+    background: color-mix(in srgb, #f4f1ec 80%, transparent);
     box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.1),
-      0 26px 50px -30px rgb(0 0 0 / 0.7);
+      0 0 0 1px rgb(0 0 0 / 0.08),
+      0 26px 50px -30px rgb(0 0 0 / 0.35);
   }
 
   .site-nav .site-nav__menu > li {
@@ -8570,10 +8586,11 @@ body {
   --light-shadow: rgb(0 0 0 / 0.45);
 }
 
-/* The gallery's wall is dark in either theme. */
+/* The gallery's wall is light in either theme, so the header takes the light theme's dust and shadows. */
 body[data-gallery-view='wall'] .site-header {
-  --dust-rgb: 236 232 220;
-  --dust-alpha: 0.55;
+  --dust-rgb: 70 58 44;
+  --dust-alpha: 0.26;
+  --light-shadow: rgb(28 28 28 / 0.05);
 }
 
 @property --lift {
