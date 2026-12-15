@@ -34,6 +34,36 @@
     return node;
   }
 
+  const ENLARGE_SEEN_KEY = 'nuances.enlargeSeen';
+  const hasOpenedWork = () => {
+    try {
+      return localStorage.getItem(ENLARGE_SEEN_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  };
+  const rememberOpenedWork = () => {
+    try {
+      localStorage.setItem(ENLARGE_SEEN_KEY, '1');
+    } catch (error) {
+      // storage unavailable: the note simply returns on the next visit
+    }
+  };
+
+  const MAGNIFIER_ICON =
+    '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+    '<circle cx="8.5" cy="8.5" r="5.8"/><path d="M12.8 12.8 18 18M8.5 6v5M6 8.5h5"/></svg>';
+
+  /** A quiet line under the works saying they open larger; it goes away for good once a visitor has opened one. */
+  function createEnlargeHint(categoryLabel) {
+    const hint = element('p', 'room__enlarge');
+    hint.setAttribute('aria-hidden', 'true');
+    const noun = /^(painting|drawing|print)$/i.test(categoryLabel) ? categoryLabel.toLowerCase() : 'work';
+    hint.insertAdjacentHTML('beforeend', MAGNIFIER_ICON);
+    hint.append(element('span', '', `Click a ${noun} to enlarge`));
+    return hint;
+  }
+
   const readLights = () => {
     try {
       return localStorage.getItem(LIGHTS_KEY) !== 'off';
@@ -254,6 +284,7 @@
       art.append(createPool());
     }
     art.append(hang);
+    if (!hasOpenedWork()) art.append(createEnlargeHint(categoryLabel));
     segment.append(createLabel(section, categoryLabel), art);
     const notes = createNotes(section);
     if (notes) segment.append(notes);
@@ -526,7 +557,11 @@
     parts.next.addEventListener('click', () => walk(1));
     parts.track.addEventListener('click', (event) => {
       const frame = event.target.closest('.room__frame');
-      if (frame && performance.now() >= walkingUntil) onOpenWork(frame.dataset.workId);
+      if (frame && performance.now() >= walkingUntil) {
+        rememberOpenedWork();
+        room.classList.add('has-opened-work');
+        onOpenWork(frame.dataset.workId);
+      }
     });
 
     document.addEventListener('keydown', (event) => {
