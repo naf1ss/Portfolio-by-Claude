@@ -76,12 +76,12 @@
   /* Text is only ever black, white or the accent (blue on light, red on dark; AA
      on both themes). Backgrounds and hairlines may be neutral. Secondary text keeps the same colour and is set
      apart by size, weight and style instead (see --ink-muted). */
-  --paper: #fff;
-  --paper-sunken: #eceef2;
+  --paper: #e9e6e0; /* gallery white: the colour of the gallery wall in the light theme */
+  --paper-sunken: #dedad2;
   --ink: #000;
   --ink-muted: var(--ink);
   --on-ink: #fff; /* text on an ink- or accent-coloured fill */
-  --rule: #d8dbe2;
+  --rule: #cdc8bf;
   --accent: #0071e3; /* Apple blue */
   --footer-accent: #2997ff;
 
@@ -109,11 +109,11 @@
    visitor picks it with the toggle (js/theme.js sets data-theme). */
 @supports (color: light-dark(#000, #fff)) {
   :root {
-    --paper: light-dark(#fff, #0a0a0a);
-    --paper-sunken: light-dark(#eceef2, #171717);
+    --paper: light-dark(#e9e6e0, #0a0a0a);
+    --paper-sunken: light-dark(#dedad2, #171717);
     --ink: light-dark(#000, #fff);
     --on-ink: light-dark(#fff, #000);
-    --rule: light-dark(#d8dbe2, #333);
+    --rule: light-dark(#cdc8bf, #333);
     --accent: light-dark(#0071e3, #ff4d5e);
     --footer-accent: light-dark(#2997ff, #ff4d5e);
   }
@@ -7057,6 +7057,11 @@ body[data-gallery-view='wall'] .hint {
     transition: clip-path 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s var(--ease), visibility 0s linear 0.5s;
   }
 
+  /* In the light theme the menus stay white against the gallery-white page. */
+  :root:not([data-theme='dark']) .site-nav .site-nav__menu {
+    background: color-mix(in srgb, #fff 82%, transparent);
+  }
+
   /* On the dark wall the header's letters are pale, so the glass is dark; on the light wall, the reverse. */
   body[data-gallery-view='wall'] .site-header .site-nav__menu {
     background: color-mix(in srgb, #0b0e15 72%, transparent);
@@ -7066,7 +7071,7 @@ body[data-gallery-view='wall'] .hint {
   }
 
   :root:not([data-theme='dark']) body[data-gallery-view='wall'] .site-header .site-nav__menu {
-    background: color-mix(in srgb, #f4f1ec 80%, transparent);
+    background: color-mix(in srgb, #fff 82%, transparent);
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.08),
       0 26px 50px -30px rgb(0 0 0 / 0.35);
