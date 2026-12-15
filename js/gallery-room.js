@@ -333,12 +333,13 @@
   /**
    * options.series      the series list (series marked hangTogether share a stretch of wall)
    * options.onOpenWork  called with a work id when a framed work is clicked
+   * options.onFocus     called with the lead work's id and the stretch's index whenever the wall is moved to a stretch
    */
   /**
    * `archiveBefore`: works made before this year are labelled as the archive (see WorksUtils.isArchived), so
    * walking into them is plain from the label and the count beneath the wall.
    */
-  function create(room, { series = [], onOpenWork = () => {}, archiveBefore = null } = {}) {
+  function create(room, { series = [], onOpenWork = () => {}, onFocus = () => {}, archiveBefore = null } = {}) {
     const parts = createShell(room);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const labels = new Map(U.CATEGORIES.map((category) => [category.id, category.label]));
@@ -535,6 +536,7 @@
       parts.glints.style.transform = `translate3d(${x}px, 0, 0)`;
       parts.plane.style.setProperty('--room-floor-x', `${x}px`);
       revealCurrentText(moving ? TEXT_DELAY_WALK_MS : TEXT_DELAY_JUMP_MS);
+      onFocus(sections[index].works[0].id, index);
       parts.count.textContent = `Work ${index + 1} of ${sections.length} on the wall${sections[index].archived ? ' · Archive' : ''}`;
       parts.prev.disabled = index === 0;
       parts.next.disabled = index === sections.length - 1;

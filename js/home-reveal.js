@@ -622,7 +622,9 @@
       picture.width = work.w;
       picture.height = work.h;
       picture.dataset.zoomSrc = U.largestUrl(work); // full-size file for the hover magnifier
-      item.querySelector('a').href = hrefFor(work).href;
+      const link = item.querySelector('a');
+      link.href = hrefFor(work).href;
+      link.dataset.workId = work.id; // opens the close-up in place (pages.js); the address still leads to the work
       item.querySelector('.tile__title').textContent = plain(title);
       item.querySelector('.tile__meta').textContent = meta;
       list.append(item);

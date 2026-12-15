@@ -155,6 +155,20 @@
       }
     );
 
+    // A selected painting opens its close-up here, stepping through just the selected paintings, and closing
+    // returns to this page (the link underneath still leads to the work for a new tab or a modified click).
+    const paintingGrid = document.querySelector('.painting-grid');
+    if (paintingGrid && window.Lightbox) {
+      const selected = (home.paintingIds || []).map((id) => byId.get(id)).filter(Boolean);
+      const lightbox = window.Lightbox.create(document.getElementById('viewer'), {
+        findOrigin: (id) => paintingGrid.querySelector(`a[data-work-id="${id}"] img`),
+      });
+      lightbox.setWorks(selected);
+      openOnClick(paintingGrid, lightbox);
+      const linkedId = U.workIdFromHash(location.hash, selected);
+      if (linkedId) lightbox.open(linkedId, 'load');
+    }
+
     // Each medium's row shows one of its works: the chosen best on a first visit, a random one after that.
     const picks = U.pickMediumWorks(all, config.mediumPicks || [], { showBest: isFirstHomeVisit() });
     const pickByCategory = new Map(picks.map((work) => [work.category, work]));
@@ -267,6 +281,15 @@
     room = window.GalleryRoom.create(document.getElementById('room'), {
       series: window.PORTFOLIO_SERIES || [],
       onOpenWork: (id) => lightbox.open(id, 'user'),
+      // The address follows you along the wall, so a reload (or a shared link) stays at the same work.
+      onFocus: (id, stretch) => {
+        if (!showingWall()) return;
+        const params = new URLSearchParams(location.search);
+        if (stretch > 0) params.set('at', id);
+        else params.delete('at');
+        const query = params.toString();
+        history.replaceState(history.state, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+      },
       archiveBefore: config.archiveBefore,
     });
 
@@ -274,6 +297,9 @@
     const linkedId = U.workIdFromHash(location.hash, all);
     const switchedFilter = linkedId && category !== 'all' && byId.get(linkedId).category !== category;
     if (switchedFilter) category = byId.get(linkedId).category;
+    // Where the wall was left (?at=): a work of this medium, else the first.
+    const atWork = byId.get(new URLSearchParams(location.search).get('at'));
+    const wallStartId = atWork && (category === 'all' || atWork.category === category) ? atWork.id : null;
 
     // The media first, "All" last; each pictured in the placard's menu by its chosen work, else its first.
     const options = U.CATEGORIES.filter((entry) => counts[entry.id] > 0).concat({ id: 'all', label: 'All' });
@@ -370,7 +396,7 @@
     }
 
     // When the filter was switched, rewrite the URL so ?c= matches what is shown.
-    show(category, { updateUrl: switchedFilter, focusId: linkedId });
+    show(category, { updateUrl: switchedFilter, focusId: linkedId || wallStartId });
     if (linkedId) lightbox.open(linkedId, 'load');
 
     // First visit, on the wall: point out the grid, the quicker way to look through everything.

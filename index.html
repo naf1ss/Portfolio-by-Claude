@@ -54,11 +54,12 @@
   <script src="js/museum-foyer.js?v=f380a252" defer></script>
   <script src="js/museum-gallery.js?v=993d03eb" defer></script>
   <script src="js/museum.js?v=24f6b0e9" defer></script>
-  <script src="js/home-reveal.js?v=c1f645f9" defer></script>
+  <script src="js/home-reveal.js?v=7516b0c5" defer></script>
+  <script src="js/lightbox.js?v=7402d384" defer></script>
   <script src="js/gallery-room-utils.js?v=cd783b36" defer></script>
   <script src="js/contact-utils.js?v=d64c9d48" defer></script>
   <script src="js/hints.js?v=eb503a92" defer></script>
-  <script src="js/pages.js?v=1240e0c4" defer></script>
+  <script src="js/pages.js?v=5ef19c4e" defer></script>
   <script src="js/interactions.js?v=ed4ef9ac" defer></script>
   <script src="js/magnifier-utils.js?v=05722da6" defer></script>
   <script src="js/magnifier.js?v=31717d78" defer></script>
@@ -238,5 +239,35 @@
       <a class="footer__top-link" href="#">Back to top <span class="footer__up" aria-hidden="true"><span>&uarr;</span><span>&uarr;</span></span></a>
     </div>
   </footer>
+
+  <!-- tabindex lets lightbox.js focus the viewer itself when it opens -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title" tabindex="-1">
+    <div class="viewer__stage">
+      <img class="viewer__image" alt="">
+      <img class="viewer__image viewer__image--second" alt="" hidden>
+      <aside class="viewer__notes" aria-label="About the work" hidden>
+        <p class="viewer__kicker">About the work</p>
+        <p class="viewer__notes-text"></p>
+      </aside>
+    </div>
+    <div class="viewer__bar">
+      <div>
+        <h2 class="viewer__title" id="viewer-title"></h2>
+        <p class="viewer__meta"></p>
+      </div>
+      <div class="viewer__controls">
+        <button type="button" class="viewer__button" data-action="prev" aria-label="Previous work">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="viewer__count" aria-live="polite"></span>
+        <button type="button" class="viewer__button" data-action="next" aria-label="Next work">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="viewer__button" data-action="close" aria-label="Close viewer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
