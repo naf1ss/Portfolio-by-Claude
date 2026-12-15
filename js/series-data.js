@@ -69,24 +69,6 @@
     medium: 'Photography',
     galleryOnly: true,
     treatment: 'vast',
-    // Where each frame's small subject sits, as [x, y, zoom]: x and y are shares of the frame's width and height, and
-    // the zoom is how close the page draws in on it as you scroll (photo-series.js).
-    focus: {
-      'negligible-img-9408': [0.485, 0.52, 3.6],
-      'negligible-england': [0.5, 0.47, 2.6],
-      'negligible-img-8819': [0.38, 0.6, 2.6],
-      'negligible-img-8826': [0.3, 0.48, 3.0],
-      'negligible-england-8': [0.51, 0.55, 3.4],
-      'negligible-20250313-img-0927': [0.55, 0.56, 3.4],
-      'negligible-20240111-img-1352': [0.55, 0.55, 1.7],
-      'negligible-img-9324': [0.5, 0.66, 1.9],
-      'negligible-20231119-img-0127': [0.5, 0.44, 2.4],
-      'negligible-20250409-img-2190': [0.5, 0.5, 3.6],
-      'negligible-20250314-img-1497': [0.51, 0.22, 2.6],
-      'negligible-20250315-img-1719': [0.5, 0.5, 1.9],
-      'negligible-archseries-116': [0.38, 0.7, 2.6],
-      'negligible-gradpics-18': [0.51, 0.5, 3.2],
-    },
     note: 'Most of every frame is sky. What sits inside it is small enough to miss: an aeroplane, a lamp post, birds on a wire, a plastic bag carried across an English sky, and sometimes nothing but cloud. I let the subject shrink until it is almost gone, because that is its true size. Against the sky, and everything beyond it, a single thing is negligible. So are we. Equipment used across my photography work: iPhone 15 Pro Max and Sony A7 IV with a Tamron 28–75mm f/2.8 lens.',
   },
   {
