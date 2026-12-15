@@ -559,19 +559,22 @@
     const frame = article.querySelector('.feature__frame');
     if (grid.length) {
       // A few frames of a series, as its page shows them; the rest are for the series itself.
-      const sheet = document.createElement('a');
+      // Each frame opens its close-up in place (pages.js); the link underneath leads to the series.
+      const sheet = document.createElement('div');
       sheet.className = 'feature__grid';
-      sheet.href = href;
-      sheet.setAttribute('aria-label', text);
       grid.forEach((frameWork, i) => {
+        const link = document.createElement('a');
+        link.href = href;
+        link.dataset.workId = frameWork.id;
         const picture = document.createElement('img');
         picture.src = U.imageUrl(frameWork, 600);
-        picture.alt = '';
+        picture.alt = plain(U.altText(frameWork));
         picture.loading = 'lazy';
         picture.decoding = 'async';
         picture.style.aspectRatio = `${frameWork.w} / ${frameWork.h}`;
         picture.style.setProperty('--i', i);
-        sheet.append(picture);
+        link.append(picture);
+        sheet.append(link);
       });
       frame.append(sheet);
     } else {

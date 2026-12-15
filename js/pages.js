@@ -157,16 +157,28 @@
 
     // A selected painting opens its close-up here, stepping through just the selected paintings, and closing
     // returns to this page (the link underneath still leads to the work for a new tab or a modified click).
-    const paintingGrid = document.querySelector('.painting-grid');
-    if (paintingGrid && window.Lightbox) {
-      const selected = (home.paintingIds || []).map((id) => byId.get(id)).filter(Boolean);
+    const selectedWork = document.getElementById('works');
+    if (selectedWork && window.Lightbox) {
       const lightbox = window.Lightbox.create(document.getElementById('viewer'), {
-        findOrigin: (id) => paintingGrid.querySelector(`a[data-work-id="${id}"] img`),
+        findOrigin: (id) => selectedWork.querySelector(`a[data-work-id="${id}"] img`),
       });
-      lightbox.setWorks(selected);
-      openOnClick(paintingGrid, lightbox);
-      const linkedId = U.workIdFromHash(location.hash, selected);
-      if (linkedId) lightbox.open(linkedId, 'load');
+      // Each block of Selected work steps through its own works: the paintings, or the frames of a featured series.
+      const blocks = [
+        { host: selectedWork.querySelector('.painting-grid'), works: (home.paintingIds || []).map((id) => byId.get(id)).filter(Boolean) },
+        ...Array.from(selectedWork.querySelectorAll('.feature__grid'), (host) => ({
+          host,
+          works: Array.from(host.querySelectorAll('a[data-work-id]'), (link) => byId.get(link.dataset.workId)).filter(Boolean),
+        })),
+      ].filter((block) => block.host && block.works.length);
+      blocks.forEach(({ host, works }) => {
+        host.addEventListener('click', () => lightbox.setWorks(works), true); // before the shared click handler opens it
+        openOnClick(host, lightbox);
+      });
+      const linked = blocks.find(({ works }) => U.workIdFromHash(location.hash, works));
+      if (linked) {
+        lightbox.setWorks(linked.works);
+        lightbox.open(U.workIdFromHash(location.hash, linked.works), 'load');
+      }
     }
 
     // Each medium's row shows one of its works: the chosen best on a first visit, a random one after that.

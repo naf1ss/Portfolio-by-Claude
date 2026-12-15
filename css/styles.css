@@ -8401,6 +8401,11 @@ body {
   width: 100%;
 }
 
+.feature__grid > a {
+  display: block;
+  cursor: zoom-in;
+}
+
 .feature__grid img {
   display: block;
   width: 100%;
