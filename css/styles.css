@@ -4061,6 +4061,56 @@ html {
   transition-duration: 2s;
 }
 
+/* Drawing in: each frame is a long stretch of scrolling, in which its stage stays on screen while the picture
+   grows around its small subject (photo-series.js sets --zoom and --ring as the page scrolls). */
+.exhibit--draws-in .exhibit__frame {
+  display: block;
+  min-height: 0;
+  height: 260svh;
+  padding-block: 0;
+}
+
+.vast__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 100svh;
+}
+
+.exhibit--draws-in .tile__frame {
+  position: relative;
+}
+
+.exhibit--draws-in .exhibit__frame .tile__image,
+.exhibit--draws-in .exhibit__frame .tile:hover .tile__image {
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--fx, 50%) var(--fy, 50%);
+  transition: opacity 0.5s var(--ease);
+  will-change: transform;
+}
+
+/* A thin ring where the subject is, before the picture draws in on it. */
+.vast__ring {
+  position: absolute;
+  left: var(--fx);
+  top: var(--fy);
+  width: 3.4rem;
+  aspect-ratio: 1;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  opacity: calc(var(--ring, 0) * 0.85);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.vast__zoom {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
 .js-motion .exhibit[data-treatment='vast'] .exhibit__frame:not(.is-in) {
   transform: none;
 }

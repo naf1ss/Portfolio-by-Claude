@@ -166,13 +166,13 @@
 
   // How large each room's photographs are drawn, for the browser's choice of file.
   const ROOM_SIZES = {
-    vast: '(min-width: 700px) 70vw, 100vw',
+    vast: '(min-width: 700px) 150vw, 220vw', // drawn in on as you scroll, so the largest file
     grid: '(min-width: 900px) 33vw, 60vw',
     window: '(min-width: 900px) 55vw, 90vw',
   };
   const DEFAULT_SIZES = '(min-width: 900px) 60vw, 100vw';
 
-  function createFrame(work, number, total, { hrefFor, sizes, eager }) {
+  function createFrame(work, number, total, { hrefFor, sizes, eager, focus = null }) {
     const item = element('li', 'exhibit__frame');
     item.style.setProperty('--ar', U.aspectRatio(work));
     item.dataset.no = pad2(number);
@@ -186,7 +186,23 @@
     const caption = element('span', 'exhibit__no');
     caption.setAttribute('aria-hidden', 'true');
     caption.append(element('span', 'exhibit__no-n', pad2(number)), element('span', 'exhibit__no-of', ` / ${pad2(total)}`));
-    item.append(link, caption);
+    if (!focus) {
+      item.append(link, caption);
+      return item;
+    }
+    // A frame with a small subject (Negligible): the picture waits on a stage that stays on screen while the page
+    // scrolls past, drawing in on the subject, and a ring marks where to look before it does.
+    const [x, y, zoom] = focus;
+    item.style.setProperty('--fx', `${(x * 100).toFixed(1)}%`);
+    item.style.setProperty('--fy', `${(y * 100).toFixed(1)}%`);
+    item.dataset.zoom = String(zoom);
+    const ring = element('span', 'vast__ring');
+    ring.setAttribute('aria-hidden', 'true');
+    frame.append(ring);
+    caption.append(element('span', 'vast__zoom', ' · ×1.0'));
+    const stage = element('div', 'vast__stage');
+    stage.append(link, caption);
+    item.append(stage);
     return item;
   }
 
@@ -195,6 +211,51 @@
     link.href = hrefFor(entry.series);
     link.append(element('span', 'exhibit__nav-label', label), element('span', 'exhibit__nav-title', entry.series.title));
     return link;
+  }
+
+  // ---------- Drawing in (Negligible) ----------
+
+  const clamp01 = (value) => Math.min(1, Math.max(0, value));
+  const easeInOut = (t) => t * t * (3 - 2 * t);
+
+  /**
+   * Scrolling through a frame draws the picture in on its small subject: the frame holds still, a ring marks the
+   * place, and the picture grows around it up to the frame's own zoom. Returns a function that stops it.
+   */
+  function drawIn(frames) {
+    const HOLD = 0.16; // share of a frame's scroll spent looking at the whole picture first
+    const DRAW = 0.5; // ... and spent drawing in; the rest is spent on the close view
+    let queued = false;
+
+    function update() {
+      queued = false;
+      const viewport = window.innerHeight;
+      frames.forEach((frame) => {
+        const box = frame.getBoundingClientRect();
+        if (box.bottom < -viewport || box.top > 2 * viewport) return;
+        const progress = clamp01(-box.top / Math.max(1, box.height - viewport));
+        const drawn = easeInOut(clamp01((progress - HOLD) / DRAW));
+        const zoom = 1 + (Number(frame.dataset.zoom) - 1) * drawn;
+        frame.style.setProperty('--zoom', zoom.toFixed(3));
+        // The ring appears as the frame settles and gives way as the picture draws in.
+        frame.style.setProperty('--ring', (clamp01((progress - 0.04) / 0.1) * (1 - clamp01(drawn * 3))).toFixed(3));
+        const readout = frame.querySelector('.vast__zoom');
+        if (readout) readout.textContent = ` · ×${zoom.toFixed(1)}`;
+      });
+    }
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+    return () => {
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    };
   }
 
   // ---------- The passing view (Through the Window) ----------
@@ -294,13 +355,23 @@
     } else {
       const sizes = ROOM_SIZES[treatment] || DEFAULT_SIZES;
       const list = element('ol', 'exhibit__frames');
+      const drawsIn = treatment === 'vast' && !reduceMotion && series.focus;
       const frames = works.map((work, i) =>
-        createFrame(work, i + 1, works.length, { hrefFor: hrefForWork, sizes, eager: i < 2 })
+        createFrame(work, i + 1, works.length, {
+          hrefFor: hrefForWork,
+          sizes,
+          eager: i < 2,
+          focus: drawsIn && series.focus[work.id] ? series.focus[work.id] : null,
+        })
       );
       list.append(...frames);
       passing = treatment === 'window' ? hangPassing(list, works.length) : null;
       body = passing ? passing.pass : list;
       ends.push(watchFrames(frames, treatment));
+      if (drawsIn) {
+        article.classList.add('exhibit--draws-in');
+        ends.push(drawIn(frames.filter((frame) => frame.dataset.zoom)));
+      }
     }
 
     const nav = element('nav', 'exhibit__nav');
