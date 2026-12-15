@@ -152,6 +152,10 @@ function renderLinkItems(links, { slide = false } = {}) {
     .join('\n');
 }
 
+// js/portfolio-pdf.js picks the full or the lighter file for this link.
+const PORTFOLIO_PDF_ITEM =
+  '          <li><a href="documents/Nafis_Portfolio_2026.pdf" download="Nafis_Portfolio_2026.pdf" data-portfolio-pdf><span class="footer__slide">Portfolio (PDF)</span></a></li>';
+
 /** The footer's optional "Elsewhere" column (email, social links); empty when none are set. */
 function renderElsewhere(links) {
   if (links.length === 0) return '';
@@ -160,6 +164,7 @@ function renderElsewhere(links) {
     '        <h2 class="footer__heading">Elsewhere</h2>',
     '        <ul class="footer__list">',
     renderLinkItems(links, { slide: true }),
+    PORTFOLIO_PDF_ITEM,
     '        </ul>',
     '      </nav>',
   ].join('\n');

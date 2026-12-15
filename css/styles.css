@@ -9330,3 +9330,14 @@ body[data-gallery-view='wall'] .site-header {
     scale: 1;
   }
 }
+
+/* A quiet link to the portfolio PDF (contact page, gallery page). */
+.doc-link {
+  margin-top: 2rem;
+  font-size: var(--step--1, 0.9rem);
+}
+
+main > .doc-link {
+  padding-block: 2.5rem 1rem;
+  text-align: right; /* clear of the round home button at the left */
+}

@@ -44,6 +44,7 @@
     {"file": "demo-video"},
     {"file": "film-player"},
     {"file": "hide-visits"},
+    {"file": "portfolio-pdf"},
     {"file": "about-tabs"},
     {"file": "project-page", "requires": ["works-utils", "demo-video"]},
     {"file": "painted-text", "requires": ["works-utils", "works-photography", "photo-brightness"]},
@@ -76,7 +77,7 @@
     {"file": "magnifier"},
     {"file": "intro"}
   ],
-  "baseScripts": ["theme-utils", "theme", "site-menu", "motion", "header-radial", "header-dust", "header-dot", "interactions", "scroll-scenes", "painted-text"],
+  "baseScripts": ["theme-utils", "theme", "site-menu", "motion", "header-radial", "header-dust", "header-dot", "interactions", "scroll-scenes", "painted-text", "portfolio-pdf"],
   "fonts": [
     "bodoni-moda-latin-wght-normal.woff2",
     "manrope-latin-wght-normal.woff2",
