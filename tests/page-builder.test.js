@@ -29,12 +29,11 @@ const parts = {
 };
 const page = (front, body = '  <main></main>') => `---\n${front}\n---\n${body}\n`;
 
-test('renderNav draws a featured entry as a pill with its pages\' thumbnails, and leaves the others alone', () => {
-  const children = [{ label: 'One', href: 'one', thumb: 'images/nav/one.jpg' }, { label: 'Two', href: 'two' }];
-  const html = renderNav([{ label: 'Work', href: 'work', featured: true, children }, { label: 'About', href: 'about' }], 'about');
-  assert.match(html, /<a class="nav-featured" href="work"><span class="nav-featured__thumbs" aria-hidden="true"><img src="images\/nav\/one.jpg" alt=""[^>]*><\/span><span class="nav-featured__label">Work<\/span><svg class="nav-featured__arrow"/);
-  assert.equal((html.match(/<img /g) || []).length, 1);
+test('renderNav sets a featured entry in the accent colour, and leaves the others alone', () => {
+  const html = renderNav([{ label: 'Work', href: 'work', featured: true }, { label: 'About', href: 'about' }], 'about');
+  assert.match(html, /<a class="nav-accent" href="work">Work<\/a>/);
   assert.match(html, /<a href="about" aria-current="page">About<\/a>/);
+  assert.equal((html.match(/<img /g) || []).length, 0);
 });
 
 test('parsePage reads front matter and keeps values containing colons', () => {
@@ -169,14 +168,6 @@ test('resolveNav lists every project under an entry with childrenFrom: "projects
   const nav = resolveNav([{ label: 'Projects', href: 'projects', childrenFrom: 'projects' }], {
     projects: [{ id: 'planet-walk', title: 'Planet Walk' }],
   });
-  assert.deepEqual(nav[0].children, [{ label: 'Planet Walk', href: 'project-planet-walk', thumb: 'images/nav/planet-walk.jpg' }]);
+  assert.deepEqual(nav[0].children, [{ label: 'Planet Walk', href: 'project-planet-walk' }]);
 });
 
-test('every project has the thumbnail the featured header entry shows', () => {
-  const fs = require('node:fs');
-  const path = require('node:path');
-  const root = path.join(__dirname, '..');
-  for (const { id } of require('../js/projects-data.js')) {
-    assert.ok(fs.existsSync(path.join(root, 'images', 'nav', `${id}.jpg`)), `images/nav/${id}.jpg is missing`);
-  }
-});

@@ -74,7 +74,7 @@ function assertAttributeSafe(name, value) {
 function resolveNav(nav, { series = [], projects = [] } = {}) {
   const lists = {
     series: series.filter(({ galleryOnly }) => !galleryOnly).map(({ id, title }) => ({ label: title, href: seriesPage(id) })),
-    projects: projects.map(({ id, title }) => ({ label: title, href: projectPage(id), thumb: `images/nav/${id}.jpg` })),
+    projects: projects.map(({ id, title }) => ({ label: title, href: projectPage(id) })),
   };
   return nav.map((entry) => {
     if (!entry.childrenFrom) return entry;
@@ -85,29 +85,13 @@ function resolveNav(nav, { series = [], projects = [] } = {}) {
   });
 }
 
-// The featured entry is the header's call to action: a pill holding its pages' thumbnails, which take turns
-// (css/styles.css), then the name and an arrow. Children without a `thumb` simply add none.
-const ARROW_ICON =
-  '<svg class="nav-featured__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>';
-
-function featuredLink({ label, href, children = [] }, current) {
-  const thumbs = children
-    .filter((child) => child.thumb)
-    .map((child) => `<img src="${child.thumb}" alt="" width="56" height="56" decoding="async">`)
-    .join('');
-  const stack = thumbs ? `<span class="nav-featured__thumbs" aria-hidden="true">${thumbs}</span>` : '';
-  return `<a class="nav-featured" href="${href}"${current}>${stack}<span class="nav-featured__label">${label}</span>${ARROW_ICON}</a>`;
-}
-
 function renderNav(nav, currentHref) {
   return nav
     .map((entry) => {
       const { label, href, children, menuLabel, featured } = entry;
       const current = href === currentHref ? ' aria-current="page"' : '';
-      // A featured entry (`"featured": true` in site.json) is drawn as the header's call to action.
-      const link = featured
-        ? featuredLink(entry, current)
-        : `<a href="${href}"${current}>${label}</a>`;
+      // A featured entry (`"featured": true` in site.json) is the one name set in the accent colour.
+      const link = `<a ${featured ? 'class="nav-accent" ' : ''}href="${href}"${current}>${label}</a>`;
       if (!children || children.length === 0) return `        <li>${link}</li>`;
       const items = children.map((child) => `            <li><a href="${child.href}">${child.label}</a></li>`).join('\n');
       return [
